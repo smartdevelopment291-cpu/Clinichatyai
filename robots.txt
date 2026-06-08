@@ -1,0 +1,20 @@
+# robots.txt — ClinicHatyai
+# https://www.clinichatyai.com
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /*?*delete
+Disallow: /*?*admin
+
+# ปิด crawler ที่ไม่จำเป็น (ลดภาระเซิร์ฟเวอร์)
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
+
+User-agent: MJ12bot
+Disallow: /
+
+Sitemap: https://www.clinichatyai.com/sitemap.xml

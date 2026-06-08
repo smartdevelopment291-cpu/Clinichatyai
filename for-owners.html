@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>สำหรับเจ้าของคลินิก — ลงคลินิกฟรี รับลูกค้าใหม่ | ClinicHatyai</title>
+  <meta name="description" content="ลงทะเบียนคลินิกของคุณบน ClinicHatyai เว็บรวมคลินิกในหาดใหญ่ที่ใหญ่ที่สุด รับ Landing Page สวยพร้อมใช้ แผนโฆษณายืดหยุ่น และข้อมูลที่ AI ค้นเจอง่าย เริ่มต้นฟรี ไม่มีค่าแรกเข้า">
+  <meta name="keywords" content="ลงทะเบียนคลินิก, ลงคลินิกฟรี, โฆษณาคลินิก หาดใหญ่, landing page คลินิก, การตลาดคลินิก">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.clinichatyai.com/for-owners.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ClinicHatyai">
+  <meta property="og:title" content="ลงทะเบียนคลินิก — รับลูกค้าใหม่ในหาดใหญ่ | ClinicHatyai">
+  <meta property="og:description" content="ลงทะเบียนคลินิกของคุณบนเว็บรวมคลินิกที่ใหญ่ที่สุดในสงขลา รับ Landing Page สวยพร้อมใช้ แผนโฆษณา และระบบจองคิว">
+  <meta property="og:url" content="https://www.clinichatyai.com/for-owners.html">
+  <meta property="og:image" content="https://www.clinichatyai.com/og-image.png">
+  <meta property="og:locale" content="th_TH">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ลงทะเบียนคลินิก — รับลูกค้าใหม่ในหาดใหญ่">
+  <meta name="twitter:description" content="ลงคลินิกฟรี รับ Landing Page สวยพร้อมใช้ ระบบจองคิว และโฆษณา">
+  <meta name="twitter:image" content="https://www.clinichatyai.com/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🩺</text></svg>">
+</head>
+<body data-page="owners">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="index.html">
+          <img src="logo.png" alt="ClinicHatyai" class="brand-logo">
+        </a>
+        <div class="nav-links">
+          <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+          <a href="clinics.html" data-th="ค้นหาคลินิก" data-en="Find Clinics">ค้นหาคลินิก</a>
+          <a href="index.html#categories" data-th="หมวดหมู่" data-en="Categories">หมวดหมู่</a>
+          <a href="blog.html" data-th="บทความ" data-en="Articles">บทความ</a>
+          <a href="for-owners.html" class="active" data-th="สำหรับเจ้าของคลินิก" data-en="For Clinic Owners">สำหรับเจ้าของคลินิก</a>
+        </div>
+        <div class="nav-spacer"></div>
+        <div class="nav-actions">
+          <span id="authSlot"></span>
+          <div class="lang-toggle">
+            <button data-lang="th">ไทย</button>
+            <button data-lang="en">EN</button>
+          </div>
+          <a class="btn btn-primary btn-sm nav-cta" href="#register">
+            <span data-th="ลงคลินิกฟรี" data-en="List your clinic">ลงคลินิกฟรี</span>
+          </a>
+          <button class="nav-toggle" aria-label="menu">☰</button>
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-menu">
+      <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+      <a href="clinics.html" data-th="ค้นหาคลินิก" data-en="Find Clinics">ค้นหาคลินิก</a>
+      <a href="index.html#categories" data-th="หมวดหมู่" data-en="Categories">หมวดหมู่</a>
+      <a href="for-owners.html" data-th="สำหรับเจ้าของคลินิก" data-en="For Clinic Owners">สำหรับเจ้าของคลินิก</a>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <span class="eyebrow" data-th="🚀 สำหรับเจ้าของคลินิก" data-en="🚀 For clinic owners">🚀 สำหรับเจ้าของคลินิก</span>
+          <h1 id="ownerTitle"></h1>
+          <p class="hero-sub" data-th="ลงทะเบียนคลินิกของคุณบนเว็บรวมคลินิกที่ใหญ่ที่สุดในสงขลา รับ Landing Page สวยพร้อมใช้ ระบบจองคิว และข้อมูลที่ AI ค้นเจอง่ายขึ้น"
+             data-en="List your clinic on Songkhla's largest clinic directory. Get a ready-made landing page, an online booking system, and data that's easier for AI to discover.">
+            ลงทะเบียนคลินิกของคุณบนเว็บรวมคลินิกที่ใหญ่ที่สุดในสงขลา รับ Landing Page สวยพร้อมใช้ ระบบจองคิว และข้อมูลที่ AI ค้นเจอง่ายขึ้น</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="#register">
+              <span data-th="ลงทะเบียนคลินิกฟรี" data-en="List your clinic free">ลงทะเบียนคลินิกฟรี</span>
+            </a>
+            <a class="btn btn-outline btn-lg" href="#pricing">
+              <span data-th="ดูแพ็กเกจ & ราคา" data-en="View packages & pricing">ดูแพ็กเกจ &amp; ราคา</span>
+            </a>
+          </div>
+          <p class="muted mt-16" style="font-size:13.5px"
+             data-th="✓ ลงทะเบียนพื้นฐานฟรีตลอดชีพ   ✓ ไม่มีค่าแรกเข้า   ✓ ยกเลิกได้ทุกเมื่อ"
+             data-en="✓ Free basic listing forever   ✓ No setup fee   ✓ Cancel anytime">
+            ✓ ลงทะเบียนพื้นฐานฟรีตลอดชีพ   ✓ ไม่มีค่าแรกเข้า   ✓ ยกเลิกได้ทุกเมื่อ</p>
+        </div>
+
+        <div class="hero-art">
+          <div class="hero-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+              <strong data-th="แดชบอร์ดคลินิก" data-en="Clinic dashboard">แดชบอร์ดคลินิก</strong>
+              <span class="badge badge-promoted">★ Pro</span>
+            </div>
+            <div class="stat-strip" style="grid-template-columns:1fr 1fr;gap:12px">
+              <div class="stat" style="background:var(--primary-50);border-radius:12px;padding:12px">
+                <div class="n" style="font-size:24px">1,240</div>
+                <div class="l" data-th="คนเห็นเดือนนี้" data-en="Views this month">คนเห็นเดือนนี้</div>
+              </div>
+              <div class="stat" style="background:var(--accent-50);border-radius:12px;padding:12px">
+                <div class="n" style="font-size:24px;color:var(--accent-dark)">86</div>
+                <div class="l" data-th="จองคิวเดือนนี้" data-en="Bookings this month">จองคิวเดือนนี้</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-card float-2" style="margin-top:14px">
+            <div class="hero-card-row">
+              <div class="hero-pin" style="background:color-mix(in srgb,var(--c-dental) 16%,#fff);color:var(--c-dental)">🦷</div>
+              <div>
+                <h4 data-th="คลินิกของคุณ" data-en="Your clinic">คลินิกของคุณ</h4>
+                <div class="meta"><span class="badge badge-open" style="padding:2px 8px"><span class="dot"></span>
+                  <span data-th="ออนไลน์แล้ว" data-en="Now live">ออนไลน์แล้ว</span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STAT STRIP ===== -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="stat-strip">
+        <div class="stat"><div class="n">120+</div><div class="l" data-th="คลินิกที่ขึ้นทะเบียน" data-en="Clinics listed">คลินิกที่ขึ้นทะเบียน</div></div>
+        <div class="stat"><div class="n">45,000+</div><div class="l" data-th="ผู้เข้าชมต่อเดือน" data-en="Monthly visitors">ผู้เข้าชมต่อเดือน</div></div>
+        <div class="stat"><div class="n">8,400+</div><div class="l" data-th="รีวิวจากผู้ใช้" data-en="User reviews">รีวิวจากผู้ใช้</div></div>
+        <div class="stat"><div class="n">12</div><div class="l" data-th="ประเภทคลินิก" data-en="Clinic categories">ประเภทคลินิก</div></div>
+      </div>
+      <p class="text-center muted mt-16" style="font-size:12.5px"
+         data-th="* ตัวเลขเป็นค่าประมาณการสำหรับการสาธิต" data-en="* Figures are illustrative estimates for this demo">
+        * ตัวเลขเป็นค่าประมาณการสำหรับการสาธิต</p>
+    </div>
+  </section>
+
+  <!-- ===== BENEFITS ===== -->
+  <section class="section" style="padding-top:20px">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-th="ทำไมต้องลงคลินิกกับเรา" data-en="Why list with us">ทำไมต้องลงคลินิกกับเรา</span>
+        <h2 data-th="ทุกอย่างที่คลินิกของคุณต้องการ เพื่อให้คนเจอและจองง่าย"
+            data-en="Everything your clinic needs to get found and booked">ทุกอย่างที่คลินิกของคุณต้องการ เพื่อให้คนเจอและจองง่าย</h2>
+      </div>
+      <div class="benefit-grid">
+        <div class="benefit">
+          <div class="benefit-ico" style="background:color-mix(in srgb,var(--c-general) 16%,#fff)">🔍</div>
+          <h3 data-th="ให้คนหาดใหญ่เจอคุณก่อน" data-en="Get found first in Hat Yai">ให้คนหาดใหญ่เจอคุณก่อน</h3>
+          <p data-th="คลินิกของคุณปรากฏในผลค้นหาและการจัดอันดับตามหมวดหมู่ ที่คนในพื้นที่ใช้หาคลินิกทุกวัน"
+             data-en="Your clinic appears in search results and category rankings that locals use to find clinics every day.">
+            คลินิกของคุณปรากฏในผลค้นหาและการจัดอันดับตามหมวดหมู่ ที่คนในพื้นที่ใช้หาคลินิกทุกวัน</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-ico" style="background:color-mix(in srgb,var(--c-skin) 16%,#fff)">🎨</div>
+          <h3 data-th="Landing Page สวยพร้อมใช้" data-en="A ready-made landing page">Landing Page สวยพร้อมใช้</h3>
+          <p data-th="รับหน้าเว็บคลินิกที่ออกแบบสวยงาม แสดงบริการ รูปภาพ รีวิว และปุ่มจอง โดยไม่ต้องจ้างทำเว็บเอง"
+             data-en="Get a beautifully designed clinic page showing your services, photos, reviews and a booking button — no web developer needed.">
+            รับหน้าเว็บคลินิกที่ออกแบบสวยงาม แสดงบริการ รูปภาพ รีวิว และปุ่มจอง โดยไม่ต้องจ้างทำเว็บเอง</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-ico" style="background:color-mix(in srgb,var(--c-mind) 16%,#fff)">🤖</div>
+          <h3 data-th="ข้อมูลที่ AI ค้นเจอง่าย" data-en="AI-ready clinic data">ข้อมูลที่ AI ค้นเจอง่าย</h3>
+          <p data-th="ข้อมูลคลินิกถูกจัดโครงสร้างให้ผู้ช่วย AI และเครื่องมือค้นหาเข้าใจ แนะนำคลินิกของคุณได้ถูกต้อง"
+             data-en="Your clinic data is structured so AI assistants and search engines can understand and recommend you accurately.">
+            ข้อมูลคลินิกถูกจัดโครงสร้างให้ผู้ช่วย AI และเครื่องมือค้นหาเข้าใจ แนะนำคลินิกของคุณได้ถูกต้อง</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-ico" style="background:color-mix(in srgb,var(--c-eye) 16%,#fff)">📅</div>
+          <h3 data-th="ระบบจองคิวออนไลน์" data-en="Online booking system">ระบบจองคิวออนไลน์</h3>
+          <p data-th="ลูกค้าจองคิวได้เองตลอด 24 ชม. ลดสายโทรเข้า ลดคิวหน้าร้าน และจัดการนัดหมายได้สะดวก"
+             data-en="Patients book themselves 24/7 — fewer phone calls, shorter queues, and easier appointment management.">
+            ลูกค้าจองคิวได้เองตลอด 24 ชม. ลดสายโทรเข้า ลดคิวหน้าร้าน และจัดการนัดหมายได้สะดวก</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-ico" style="background:color-mix(in srgb,var(--c-kids) 16%,#fff)">⭐</div>
+          <h3 data-th="สร้างความน่าเชื่อถือด้วยรีวิว" data-en="Build trust with reviews">สร้างความน่าเชื่อถือด้วยรีวิว</h3>
+          <p data-th="รวบรวมรีวิวจากคนไข้จริง พร้อมเครื่องหมายยืนยันตัวตน ช่วยให้ลูกค้าใหม่ตัดสินใจเลือกคุณ"
+             data-en="Collect reviews from real patients and earn a verified badge that helps new patients choose you with confidence.">
+            รวบรวมรีวิวจากคนไข้จริง พร้อมเครื่องหมายยืนยันตัวตน ช่วยให้ลูกค้าใหม่ตัดสินใจเลือกคุณ</p>
+        </div>
+        <div class="benefit">
+          <div class="benefit-ico" style="background:color-mix(in srgb,var(--c-ortho) 16%,#fff)">📊</div>
+          <h3 data-th="สถิติ & รายงานการตลาด" data-en="Analytics & marketing reports">สถิติ & รายงานการตลาด</h3>
+          <p data-th="ดูจำนวนผู้เข้าชม การจองคิว และคำค้นหายอดนิยม เพื่อวางแผนการตลาดของคลินิกได้แม่นยำขึ้น"
+             data-en="See views, bookings and popular search terms so you can plan your clinic's marketing more precisely.">
+            ดูจำนวนผู้เข้าชม การจองคิว และคำค้นหายอดนิยม เพื่อวางแผนการตลาดของคลินิกได้แม่นยำขึ้น</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LANDING PAGE DEMO ===== -->
+  <section class="section bg-soft" id="landing" style="background:linear-gradient(180deg,#fff,var(--primary-50))">
+    <div class="container">
+      <div class="split">
+        <div>
+          <span class="eyebrow" data-th="Landing Page" data-en="Landing Page">Landing Page</span>
+          <h2 class="section-head" style="margin-bottom:18px"
+              data-th="หน้าคลินิกที่สวย พร้อมเปลี่ยนคนเข้าชมเป็นลูกค้า"
+              data-en="A beautiful clinic page that turns visitors into patients">หน้าคลินิกที่สวย พร้อมเปลี่ยนคนเข้าชมเป็นลูกค้า</h2>
+          <div class="feature-list">
+            <div class="fl-item"><div class="fl-ico">🖼️</div>
+              <div><h4 data-th="แกลเลอรีรูปภาพคลินิก" data-en="Clinic photo gallery">แกลเลอรีรูปภาพคลินิก</h4>
+                <p data-th="โชว์บรรยากาศ ทีมแพทย์ และผลงานของคลินิก" data-en="Show your space, your team and your work.">
+                  โชว์บรรยากาศ ทีมแพทย์ และผลงานของคลินิก</p></div></div>
+            <div class="fl-item"><div class="fl-ico">📋</div>
+              <div><h4 data-th="รายการบริการ & ราคา" data-en="Services & pricing list">รายการบริการ & ราคา</h4>
+                <p data-th="แสดงบริการและช่วงราคาให้ลูกค้าตัดสินใจง่าย" data-en="List services and price ranges to make decisions easy.">
+                  แสดงบริการและช่วงราคาให้ลูกค้าตัดสินใจง่าย</p></div></div>
+            <div class="fl-item"><div class="fl-ico">📍</div>
+              <div><h4 data-th="แผนที่ & เวลาทำการ" data-en="Map & opening hours">แผนที่ & เวลาทำการ</h4>
+                <p data-th="ลูกค้าเห็นที่ตั้งและรู้ว่าเปิดอยู่หรือไม่ทันที" data-en="Patients see your location and know if you're open right away.">
+                  ลูกค้าเห็นที่ตั้งและรู้ว่าเปิดอยู่หรือไม่ทันที</p></div></div>
+            <div class="fl-item"><div class="fl-ico">⚡</div>
+              <div><h4 data-th="ปุ่มจองคิว & ติดต่อด่วน" data-en="Book & quick-contact buttons">ปุ่มจองคิว & ติดต่อด่วน</h4>
+                <p data-th="โทร แชต LINE หรือจองคิว ได้ในคลิกเดียว" data-en="Call, LINE chat or book — all in one click.">
+                  โทร แชต LINE หรือจองคิว ได้ในคลิกเดียว</p></div></div>
+          </div>
+          <a class="btn btn-primary mt-24" href="clinic-detail.html?id=glow-skin">
+            <span data-th="ดูตัวอย่างหน้าคลินิกจริง" data-en="See a live clinic page">ดูตัวอย่างหน้าคลินิกจริง</span>
+          </a>
+        </div>
+        <div class="mock-frame">
+          <div class="mock-bar"><span></span><span></span><span></span></div>
+          <div style="height:96px;background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.42),transparent 58%),var(--c-skin);display:grid;place-items:center;font-size:40px">🌸</div>
+          <div class="mock-body" style="padding:18px">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <strong style="color:var(--ink);font-size:17px" data-th="เดอะ กลอว์ สกิน คลินิก" data-en="The Glow Skin Clinic">เดอะ กลอว์ สกิน คลินิก</strong>
+              <span class="badge badge-verified">✔ <span data-th="ยืนยัน" data-en="Verified">ยืนยัน</span></span>
+            </div>
+            <div style="font-size:13px;color:var(--muted);margin:4px 0 12px">
+              <span style="color:var(--amber)">★★★★★</span> 4.9 ·
+              <span data-th="ใจกลางหาดใหญ่" data-en="Hatyai Center">ใจกลางหาดใหญ่</span>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:12px">
+              <span class="btn btn-primary btn-sm" style="flex:1" data-th="จองคิว" data-en="Book">จองคิว</span>
+              <span class="btn btn-outline btn-sm" style="flex:1">📞 <span data-th="โทร" data-en="Call">โทร</span></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px">
+              <div style="height:10px;background:var(--line);border-radius:6px;width:100%"></div>
+              <div style="height:10px;background:var(--line);border-radius:6px;width:82%"></div>
+              <div style="height:10px;background:var(--line);border-radius:6px;width:64%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PRICING ===== -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-th="แพ็กเกจ & ราคา" data-en="Packages & pricing">แพ็กเกจ & ราคา</span>
+        <h2 data-th="เลือกแผนที่เหมาะกับคลินิกของคุณ" data-en="Choose the plan that fits your clinic">เลือกแผนที่เหมาะกับคลินิกของคุณ</h2>
+        <p data-th="เริ่มต้นฟรี อัปเกรดเมื่อพร้อม ยกเลิกได้ทุกเมื่อ" data-en="Start free, upgrade when ready, cancel anytime.">
+          เริ่มต้นฟรี อัปเกรดเมื่อพร้อม ยกเลิกได้ทุกเมื่อ</p>
+      </div>
+      <div class="pricing-grid">
+
+        <div class="price-card">
+          <div class="plan-name" data-th="เริ่มต้น" data-en="Starter">เริ่มต้น</div>
+          <div class="plan-desc" data-th="สำหรับคลินิกที่เพิ่งเริ่ม" data-en="For clinics just getting started">สำหรับคลินิกที่เพิ่งเริ่ม</div>
+          <div class="price-amount"><span class="amt">฿0</span>
+            <span class="per" data-th="/ ตลอดชีพ" data-en="/ forever">/ ตลอดชีพ</span></div>
+          <ul>
+            <li data-th="ลงข้อมูลคลินิกพื้นฐาน" data-en="Basic clinic listing">ลงข้อมูลคลินิกพื้นฐาน</li>
+            <li data-th="แสดงในผลการค้นหา" data-en="Appears in search results">แสดงในผลการค้นหา</li>
+            <li data-th="รับรีวิวจากลูกค้า" data-en="Collect patient reviews">รับรีวิวจากลูกค้า</li>
+            <li data-th="ข้อมูลติดต่อ & แผนที่" data-en="Contact info & map">ข้อมูลติดต่อ & แผนที่</li>
+            <li class="off" data-th="Landing Page แบบกำหนดเอง" data-en="Custom landing page">Landing Page แบบกำหนดเอง</li>
+            <li class="off" data-th="ระบบจองคิวออนไลน์" data-en="Online booking system">ระบบจองคิวออนไลน์</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#register">
+            <span data-th="เริ่มฟรี" data-en="Start free">เริ่มฟรี</span></a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="price-flag" data-th="ยอดนิยม" data-en="Most popular">ยอดนิยม</span>
+          <div class="plan-name" data-th="โปร" data-en="Pro">โปร</div>
+          <div class="plan-desc" data-th="สำหรับคลินิกที่อยากเติบโต" data-en="For clinics ready to grow">สำหรับคลินิกที่อยากเติบโต</div>
+          <div class="price-amount"><span class="amt">฿790</span>
+            <span class="per" data-th="/ เดือน" data-en="/ month">/ เดือน</span></div>
+          <ul>
+            <li data-th="ทุกอย่างในแพ็กเกจเริ่มต้น" data-en="Everything in Starter">ทุกอย่างในแพ็กเกจเริ่มต้น</li>
+            <li data-th="ป้ายคลินิกแนะนำ + ติดอันดับบน" data-en="Featured badge + top ranking">ป้ายคลินิกแนะนำ + ติดอันดับบน</li>
+            <li data-th="Landing Page ออกแบบพิเศษ" data-en="Custom-designed landing page">Landing Page ออกแบบพิเศษ</li>
+            <li data-th="แกลเลอรีรูปไม่จำกัด" data-en="Unlimited photo gallery">แกลเลอรีรูปไม่จำกัด</li>
+            <li data-th="ระบบจองคิวออนไลน์" data-en="Online booking system">ระบบจองคิวออนไลน์</li>
+            <li data-th="ข้อมูลพร้อมให้ AI ค้นเจอ" data-en="AI-ready clinic data">ข้อมูลพร้อมให้ AI ค้นเจอ</li>
+            <li data-th="สถิติผู้เข้าชม" data-en="Visitor analytics">สถิติผู้เข้าชม</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#register">
+            <span data-th="เลือกแพ็กเกจโปร" data-en="Choose Pro">เลือกแพ็กเกจโปร</span></a>
+        </div>
+
+        <div class="price-card">
+          <div class="plan-name" data-th="พรีเมียม" data-en="Premium">พรีเมียม</div>
+          <div class="plan-desc" data-th="สำหรับคลินิกหลายสาขา" data-en="For multi-branch clinics">สำหรับคลินิกหลายสาขา</div>
+          <div class="price-amount"><span class="amt">฿1,990</span>
+            <span class="per" data-th="/ เดือน" data-en="/ month">/ เดือน</span></div>
+          <ul>
+            <li data-th="ทุกอย่างในแพ็กเกจโปร" data-en="Everything in Pro">ทุกอย่างในแพ็กเกจโปร</li>
+            <li data-th="โฆษณาบนหน้าแรก & หมวดหมู่" data-en="Ads on homepage & categories">โฆษณาบนหน้าแรก & หมวดหมู่</li>
+            <li data-th="แบนเนอร์โปรโมชันพิเศษ" data-en="Featured promotion banners">แบนเนอร์โปรโมชันพิเศษ</li>
+            <li data-th="จัดการคลินิกหลายสาขา" data-en="Manage multiple branches">จัดการคลินิกหลายสาขา</li>
+            <li data-th="รายงานการตลาดรายเดือน" data-en="Monthly marketing report">รายงานการตลาดรายเดือน</li>
+            <li data-th="ผู้ดูแลบัญชีเฉพาะคุณ" data-en="Dedicated account manager">ผู้ดูแลบัญชีเฉพาะคุณ</li>
+            <li data-th="ผู้ช่วย AI ตอบลูกค้าอัตโนมัติ" data-en="AI assistant for patient replies">ผู้ช่วย AI ตอบลูกค้าอัตโนมัติ</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#register">
+            <span data-th="เลือกแพ็กเกจพรีเมียม" data-en="Choose Premium">เลือกแพ็กเกจพรีเมียม</span></a>
+        </div>
+
+      </div>
+      <p class="text-center muted mt-24" style="font-size:12.5px"
+         data-th="* ราคาเป็นตัวอย่างสำหรับการสาธิตเว็บไซต์" data-en="* Prices are sample figures for this website demo">
+        * ราคาเป็นตัวอย่างสำหรับการสาธิตเว็บไซต์</p>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="section bg-soft" style="background:linear-gradient(180deg,var(--primary-50),#fff)">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow" data-th="เริ่มง่ายๆ" data-en="Get started">เริ่มง่ายๆ</span>
+        <h2 data-th="ลงคลินิกออนไลน์ใน 3 ขั้นตอน" data-en="Get your clinic online in 3 steps">ลงคลินิกออนไลน์ใน 3 ขั้นตอน</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div>
+          <h3 data-th="ส่งข้อมูลคลินิก" data-en="Send your clinic info">ส่งข้อมูลคลินิก</h3>
+          <p data-th="กรอกแบบฟอร์มลงทะเบียนด้านล่าง พร้อมข้อมูลคลินิก บริการ และเวลาทำการ"
+             data-en="Fill in the registration form below with your clinic details, services and opening hours.">
+            กรอกแบบฟอร์มลงทะเบียนด้านล่าง พร้อมข้อมูลคลินิก บริการ และเวลาทำการ</p></div>
+        <div class="step"><div class="step-num">2</div>
+          <h3 data-th="ทีมงานสร้าง Landing Page" data-en="We build your landing page">ทีมงานสร้าง Landing Page</h3>
+          <p data-th="ทีมงานจัดทำหน้าคลินิกที่สวยงามให้คุณ ตรวจสอบข้อมูล และมอบเครื่องหมายยืนยันตัวตน"
+             data-en="Our team builds a beautiful clinic page for you, verifies your details and grants a verified badge.">
+            ทีมงานจัดทำหน้าคลินิกที่สวยงามให้คุณ ตรวจสอบข้อมูล และมอบเครื่องหมายยืนยันตัวตน</p></div>
+        <div class="step"><div class="step-num">3</div>
+          <h3 data-th="ออนไลน์ & รับลูกค้า" data-en="Go live & get patients">ออนไลน์ & รับลูกค้า</h3>
+          <p data-th="คลินิกของคุณพร้อมให้คนหาดใหญ่ค้นเจอ จองคิว และรีวิว — ติดตามผลผ่านแดชบอร์ด"
+             data-en="Your clinic is ready to be found, booked and reviewed — track results from your dashboard.">
+            คลินิกของคุณพร้อมให้คนหาดใหญ่ค้นเจอ จองคิว และรีวิว — ติดตามผลผ่านแดชบอร์ด</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="section" id="faq">
+    <div class="container" style="max-width:820px">
+      <div class="section-head center">
+        <span class="eyebrow" data-th="คำถามที่พบบ่อย" data-en="FAQ">คำถามที่พบบ่อย</span>
+        <h2 data-th="เรื่องที่เจ้าของคลินิกอยากรู้" data-en="What clinic owners ask">เรื่องที่เจ้าของคลินิกอยากรู้</h2>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-th="การลงทะเบียนพื้นฐานฟรีจริงไหม?" data-en="Is the basic listing really free?">การลงทะเบียนพื้นฐานฟรีจริงไหม?</span><span class="pm">+</span></button>
+        <div class="faq-a"><p data-th="ใช่ครับ แพ็กเกจเริ่มต้นฟรีตลอดชีพ ไม่มีค่าแรกเข้าและไม่มีค่าใช้จ่ายแอบแฝง คุณสามารถอัปเกรดเป็นแพ็กเกจโปรหรือพรีเมียมเมื่อต้องการฟีเจอร์เพิ่มเติม"
+           data-en="Yes. The Starter package is free forever with no setup fee and no hidden costs. You can upgrade to Pro or Premium whenever you need more features.">
+          ใช่ครับ แพ็กเกจเริ่มต้นฟรีตลอดชีพ ไม่มีค่าแรกเข้าและไม่มีค่าใช้จ่ายแอบแฝง คุณสามารถอัปเกรดเป็นแพ็กเกจโปรหรือพรีเมียมเมื่อต้องการฟีเจอร์เพิ่มเติม</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-th="ใช้เวลานานแค่ไหนกว่าคลินิกจะออนไลน์?" data-en="How long until my clinic goes live?">ใช้เวลานานแค่ไหนกว่าคลินิกจะออนไลน์?</span><span class="pm">+</span></button>
+        <div class="faq-a"><p data-th="หลังจากได้รับข้อมูลครบถ้วน ทีมงานจะจัดทำหน้าคลินิกและเผยแพร่ภายใน 2-3 วันทำการ สำหรับแพ็กเกจโปรและพรีเมียมจะมีการออกแบบเพิ่มเติมตามความต้องการ"
+           data-en="Once we receive your complete details, our team builds and publishes your clinic page within 2-3 business days. Pro and Premium packages include extra custom design.">
+          หลังจากได้รับข้อมูลครบถ้วน ทีมงานจะจัดทำหน้าคลินิกและเผยแพร่ภายใน 2-3 วันทำการ สำหรับแพ็กเกจโปรและพรีเมียมจะมีการออกแบบเพิ่มเติมตามความต้องการ</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-th="“ข้อมูลที่ AI ค้นเจอง่าย” หมายความว่าอย่างไร?" data-en="What does 'AI-ready data' mean?">“ข้อมูลที่ AI ค้นเจอง่าย” หมายความว่าอย่างไร?</span><span class="pm">+</span></button>
+        <div class="faq-a"><p data-th="เราจัดโครงสร้างข้อมูลคลินิก เช่น บริการ เวลาทำการ และที่ตั้ง ในรูปแบบมาตรฐานที่ผู้ช่วย AI และเครื่องมือค้นหาเข้าใจได้ ทำให้เมื่อมีคนถาม AI หาคลินิกในหาดใหญ่ คลินิกของคุณมีโอกาสถูกแนะนำมากขึ้น"
+           data-en="We structure your clinic data — services, hours, location — in a standard format that AI assistants and search engines can understand, so when someone asks an AI for a clinic in Hat Yai, your clinic is more likely to be recommended.">
+          เราจัดโครงสร้างข้อมูลคลินิก เช่น บริการ เวลาทำการ และที่ตั้ง ในรูปแบบมาตรฐานที่ผู้ช่วย AI และเครื่องมือค้นหาเข้าใจได้ ทำให้เมื่อมีคนถาม AI หาคลินิกในหาดใหญ่ คลินิกของคุณมีโอกาสถูกแนะนำมากขึ้น</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-th="จัดการรีวิวและการจองคิวได้อย่างไร?" data-en="How do I manage reviews and bookings?">จัดการรีวิวและการจองคิวได้อย่างไร?</span><span class="pm">+</span></button>
+        <div class="faq-a"><p data-th="คุณจะมีแดชบอร์ดสำหรับดูรีวิว ตอบกลับลูกค้า และจัดการคิวจองทั้งหมดในที่เดียว พร้อมการแจ้งเตือนเมื่อมีการจองหรือรีวิวใหม่"
+           data-en="You get a dashboard to view reviews, reply to patients and manage all bookings in one place, with notifications for every new booking or review.">
+          คุณจะมีแดชบอร์ดสำหรับดูรีวิว ตอบกลับลูกค้า และจัดการคิวจองทั้งหมดในที่เดียว พร้อมการแจ้งเตือนเมื่อมีการจองหรือรีวิวใหม่</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span data-th="ยกเลิกหรือเปลี่ยนแพ็กเกจได้ไหม?" data-en="Can I cancel or change my package?">ยกเลิกหรือเปลี่ยนแพ็กเกจได้ไหม?</span><span class="pm">+</span></button>
+        <div class="faq-a"><p data-th="ได้ทุกเมื่อ ไม่มีสัญญาผูกมัด คุณสามารถอัปเกรด ลดระดับ หรือยกเลิกแพ็กเกจแบบรายเดือนได้ตามต้องการ"
+           data-en="Anytime — there's no lock-in contract. You can upgrade, downgrade or cancel your monthly package whenever you like.">
+          ได้ทุกเมื่อ ไม่มีสัญญาผูกมัด คุณสามารถอัปเกรด ลดระดับ หรือยกเลิกแพ็กเกจแบบรายเดือนได้ตามต้องการ</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== REGISTER FORM ===== -->
+  <section class="section" id="register" style="padding-top:0">
+    <div class="container">
+      <div style="background:var(--surface);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--shadow-md);overflow:hidden">
+        <div class="register-split">
+          <div class="register-side">
+            <h2 style="font-size:28px" data-th="ลงทะเบียนคลินิกของคุณ" data-en="Register your clinic">ลงทะเบียนคลินิกของคุณ</h2>
+            <p style="color:rgba(255,255,255,.85);margin-top:10px"
+               data-th="กรอกข้อมูลด้านขวา ทีมงานจะติดต่อกลับภายใน 1 วันทำการ เพื่อเริ่มสร้างหน้าคลินิกให้คุณ"
+               data-en="Fill in the form and our team will contact you within one business day to start building your clinic page.">
+              กรอกข้อมูลด้านขวา ทีมงานจะติดต่อกลับภายใน 1 วันทำการ เพื่อเริ่มสร้างหน้าคลินิกให้คุณ</p>
+            <div class="feature-list" style="margin-top:24px">
+              <div class="fl-item"><div class="fl-ico" style="background:rgba(255,255,255,.16);color:#fff">✓</div>
+                <div><h4 style="color:#fff" data-th="ไม่มีค่าใช้จ่ายในการเริ่มต้น" data-en="No cost to get started">ไม่มีค่าใช้จ่ายในการเริ่มต้น</h4></div></div>
+              <div class="fl-item"><div class="fl-ico" style="background:rgba(255,255,255,.16);color:#fff">✓</div>
+                <div><h4 style="color:#fff" data-th="ทีมงานช่วยตั้งค่าให้ทั้งหมด" data-en="We handle the full setup">ทีมงานช่วยตั้งค่าให้ทั้งหมด</h4></div></div>
+              <div class="fl-item"><div class="fl-ico" style="background:rgba(255,255,255,.16);color:#fff">✓</div>
+                <div><h4 style="color:#fff" data-th="ออนไลน์ภายใน 2-3 วัน" data-en="Live within 2-3 days">ออนไลน์ภายใน 2-3 วัน</h4></div></div>
+            </div>
+          </div>
+          <div class="register-body">
+            <form id="registerForm">
+              <div class="form-row">
+                <div class="field"><label data-th="ชื่อคลินิก" data-en="Clinic name">ชื่อคลินิก</label>
+                  <input class="input" id="rgClinic" required></div>
+                <div class="field"><label data-th="ชื่อผู้ติดต่อ" data-en="Contact name">ชื่อผู้ติดต่อ</label>
+                  <input class="input" id="rgOwner" required></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label data-th="เบอร์โทร" data-en="Phone">เบอร์โทร</label>
+                  <input class="input" type="tel" id="rgPhone" required></div>
+                <div class="field"><label data-th="อีเมล" data-en="Email">อีเมล</label>
+                  <input class="input" type="email" id="rgEmail" required></div>
+              </div>
+              <div class="form-row">
+                <div class="field"><label data-th="ประเภทคลินิก" data-en="Clinic category">ประเภทคลินิก</label>
+                  <select class="select" id="rgCat"></select></div>
+                <div class="field"><label data-th="พื้นที่" data-en="Area">พื้นที่</label>
+                  <select class="select" id="rgArea"></select></div>
+              </div>
+              <div class="field"><label data-th="แพ็กเกจที่สนใจ" data-en="Package of interest">แพ็กเกจที่สนใจ</label>
+                <select class="select" id="rgPlan">
+                  <option value="starter" data-th="เริ่มต้น (ฟรี)" data-en="Starter (Free)">เริ่มต้น (ฟรี)</option>
+                  <option value="pro" data-th="โปร — ฿790/เดือน" data-en="Pro — ฿790/month">โปร — ฿790/เดือน</option>
+                  <option value="premium" data-th="พรีเมียม — ฿1,990/เดือน" data-en="Premium — ฿1,990/month">พรีเมียม — ฿1,990/เดือน</option>
+                </select></div>
+              <div class="field"><label data-th="ข้อความเพิ่มเติม (ไม่บังคับ)" data-en="Additional message (optional)">ข้อความเพิ่มเติม (ไม่บังคับ)</label>
+                <textarea class="textarea" id="rgMsg"></textarea></div>
+              <button class="btn btn-primary btn-lg btn-block" type="submit">
+                <span data-th="ส่งใบสมัครลงทะเบียน" data-en="Submit registration">ส่งใบสมัครลงทะเบียน</span>
+              </button>
+              <p class="muted mt-16" style="font-size:12.5px;text-align:center"
+                 data-th="เมื่อส่งแบบฟอร์ม ถือว่าคุณยอมรับเงื่อนไขการใช้งานและนโยบายความเป็นส่วนตัว"
+                 data-en="By submitting, you agree to our terms of use and privacy policy.">
+                เมื่อส่งแบบฟอร์ม ถือว่าคุณยอมรับเงื่อนไขการใช้งานและนโยบายความเป็นส่วนตัว</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 3h-3v7.5H3v3h7.5V21h3v-7.5H21v-3h-7.5z"/></svg>
+            </span>
+            <span>Clinic<b>Hatyai</b></span>
+          </a>
+          <p class="footer-about" data-th="เว็บรวบรวมคลินิกในจังหวัดสงขลาที่ใหญ่ที่สุด ช่วยให้คุณค้นหา เปรียบเทียบ และจองคิวคลินิกได้ง่ายในที่เดียว"
+             data-en="Songkhla's largest clinic directory — helping you search, compare and book clinics easily, all in one place.">
+            เว็บรวบรวมคลินิกในจังหวัดสงขลาที่ใหญ่ที่สุด ช่วยให้คุณค้นหา เปรียบเทียบ และจองคิวคลินิกได้ง่ายในที่เดียว</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Line">L</a>
+            <a href="#" aria-label="Instagram">◎</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-th="สำรวจ" data-en="Explore">สำรวจ</h4>
+          <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+          <a href="clinics.html" data-th="ค้นหาคลินิก" data-en="Find Clinics">ค้นหาคลินิก</a>
+          <a href="index.html#categories" data-th="หมวดหมู่คลินิก" data-en="Categories">หมวดหมู่คลินิก</a>
+          <a href="clinics.html?sort=rating" data-th="คลินิกยอดนิยม" data-en="Top clinics">คลินิกยอดนิยม</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-th="เจ้าของคลินิก" data-en="Clinic owners">เจ้าของคลินิก</h4>
+          <a href="for-owners.html#register" data-th="ลงทะเบียนคลินิก" data-en="List your clinic">ลงทะเบียนคลินิก</a>
+          <a href="for-owners.html#pricing" data-th="แพ็กเกจโฆษณา" data-en="Ad packages">แพ็กเกจโฆษณา</a>
+          <a href="for-owners.html#landing" data-th="ตัวอย่าง Landing Page" data-en="Landing page demo">ตัวอย่าง Landing Page</a>
+          <a href="for-owners.html#faq" data-th="คำถามที่พบบ่อย" data-en="FAQ">คำถามที่พบบ่อย</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-th="ติดต่อ" data-en="Contact">ติดต่อ</h4>
+          <a href="mailto:hello@clinichatyai.com">hello@clinichatyai.com</a>
+          <a href="tel:074000000">074-000-000</a>
+          <a href="#" data-th="อ.หาดใหญ่ จ.สงขลา" data-en="Hat Yai, Songkhla">อ.หาดใหญ่ จ.สงขลา</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span class="js-year">2026</span> ClinicHatyai.com ·
+          <span data-th="สงวนลิขสิทธิ์" data-en="All rights reserved">สงวนลิขสิทธิ์</span></span>
+        <span>
+          <a href="admin.html" data-th="ผู้ดูแลระบบ" data-en="Admin">ผู้ดูแลระบบ</a>
+          <span style="margin:0 8px;opacity:.4">·</span>
+          <span data-th="ข้อมูลคลินิกเป็นตัวอย่างสำหรับสาธิต"
+                data-en="Clinic data is sample content for demo">ข้อมูลคลินิกเป็นตัวอย่างสำหรับสาธิต</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/articles.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      function renderTitle() {
+        var th = 'ให้คลินิกของคุณ<br><span class="hl">เป็นที่หนึ่ง</span>ในใจคนหาดใหญ่';
+        var en = 'Make your clinic<br>the <span class="hl">first choice</span> in Hat Yai';
+        document.getElementById('ownerTitle').innerHTML = CH.lang() === 'en' ? en : th;
+      }
+
+      function fillSelects() {
+        var cat = document.getElementById('rgCat');
+        var area = document.getElementById('rgArea');
+        cat.innerHTML = CH.data.CATEGORIES.map(function (c) {
+          return '<option value="' + c.id + '">' + c.emoji + ' ' + CH.esc(c[CH.lang()]) + '</option>';
+        }).join('');
+        area.innerHTML = CH.data.AREAS.map(function (a) {
+          return '<option value="' + a.id + '">' + CH.esc(a[CH.lang()]) + '</option>';
+        }).join('');
+      }
+
+      function render() { renderTitle(); fillSelects(); }
+      render();
+      document.addEventListener('langchange', render);
+
+      document.getElementById('registerForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var clinic = document.getElementById('rgClinic').value.trim();
+        if (!clinic) return;
+        CH.toast(CH.t(
+          '✅ ส่งใบสมัครเรียบร้อย! ทีมงานจะติดต่อกลับภายใน 1 วันทำการ',
+          '✅ Registration sent! Our team will contact you within one business day.'));
+        e.target.reset();
+        fillSelects();
+      });
+    })();
+  </script>
+</body>
+</html>

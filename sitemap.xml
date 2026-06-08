@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- หน้าหลัก -->
+  <url>
+    <loc>https://www.clinichatyai.com/</loc>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="th" href="https://www.clinichatyai.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.clinichatyai.com/?lang=en"/>
+  </url>
+
+  <url>
+    <loc>https://www.clinichatyai.com/clinics.html</loc>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://www.clinichatyai.com/for-owners.html</loc>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- หน้าบทความ -->
+  <url>
+    <loc>https://www.clinichatyai.com/blog.html</loc>
+    <lastmod>2026-05-29</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url><loc>https://www.clinichatyai.com/blog.html?cat=tips</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/blog.html?cat=news</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/blog.html?cat=guide</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+
+  <!-- บทความรายชิ้น -->
+  <url>
+    <loc>https://www.clinichatyai.com/article.html?id=art-choose-clinic-hatyai</loc>
+    <lastmod>2026-05-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.clinichatyai.com/article.html?id=art-skin-warning-signs</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.clinichatyai.com/article.html?id=art-guide-using-clinichatyai</loc>
+    <lastmod>2026-05-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <!-- หน้าตามหมวดหมู่ (ช่วยให้ Google เข้าใจโครงสร้าง) -->
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=skin</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=dental</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=general</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=ortho</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=kids</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=eye</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=obgyn</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=ent</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=physio</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=thai</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=mind</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinics.html?cat=lab</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+  <!-- หน้ารายละเอียดของแต่ละคลินิก -->
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=glow-skin</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=smile-plus</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=hatyai-care</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=bonewell</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=little-star</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=visual-eye</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=promise-women</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=clear-ent</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=rehabpro</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=baan-sukjai</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=mindful</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=healthcheck-lab</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=aura-derma</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=dental-home</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://www.clinichatyai.com/clinic-detail.html?id=nearhome</loc><lastmod>2026-05-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
+
+</urlset>

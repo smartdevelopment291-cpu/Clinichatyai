@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>รายละเอียดคลินิก — ClinicHatyai</title>
+  <meta name="description" content="ดูข้อมูลคลินิก รีวิว เวลาเปิด-ปิด แผนที่ และจองคิวออนไลน์">
+  <meta name="robots" content="index, follow">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ClinicHatyai">
+  <meta property="og:title" content="รายละเอียดคลินิก — ClinicHatyai">
+  <meta property="og:description" content="ดูข้อมูลคลินิก รีวิว เวลาเปิด-ปิด แผนที่ และจองคิวออนไลน์">
+  <meta property="og:image" content="https://www.clinichatyai.com/og-image.png">
+  <meta property="og:locale" content="th_TH">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="รายละเอียดคลินิก — ClinicHatyai">
+  <meta name="twitter:description" content="ดูข้อมูลคลินิก รีวิว เวลาเปิด-ปิด และจองคิวออนไลน์">
+  <meta name="twitter:image" content="https://www.clinichatyai.com/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🩺</text></svg>">
+</head>
+<body data-page="detail">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="index.html">
+          <img src="logo.png" alt="ClinicHatyai" class="brand-logo">
+        </a>
+        <div class="nav-links">
+          <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+          <a href="clinics.html" data-th="ค้นหาคลินิก" data-en="Find Clinics">ค้นหาคลินิก</a>
+          <a href="index.html#categories" data-th="หมวดหมู่" data-en="Categories">หมวดหมู่</a>
+          <a href="blog.html" data-th="บทความ" data-en="Articles">บทความ</a>
+          <a href="for-owners.html" data-th="สำหรับเจ้าของคลินิก" data-en="For Clinic Owners">สำหรับเจ้าของคลินิก</a>
+        </div>
+        <div class="nav-spacer"></div>
+        <div class="nav-actions">
+          <span id="authSlot"></span>
+          <div class="lang-toggle">
+            <button data-lang="th">ไทย</button>
+            <button data-lang="en">EN</button>
+          </div>
+          <a class="btn btn-primary btn-sm nav-cta" href="for-owners.html">
+            <span data-th="ลงคลินิกฟรี" data-en="List your clinic">ลงคลินิกฟรี</span>
+          </a>
+          <button class="nav-toggle" aria-label="menu">☰</button>
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-menu">
+      <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+      <a href="clinics.html" data-th="ค้นหาคลินิก" data-en="Find Clinics">ค้นหาคลินิก</a>
+      <a href="index.html#categories" data-th="หมวดหมู่" data-en="Categories">หมวดหมู่</a>
+      <a href="for-owners.html" data-th="สำหรับเจ้าของคลินิก" data-en="For Clinic Owners">สำหรับเจ้าของคลินิก</a>
+    </div>
+  </header>
+
+  <!-- ===== CONTENT ===== -->
+  <main class="section-tight">
+    <div class="container" id="detailRoot">
+      <!-- เนื้อหาถูกสร้างด้วย JavaScript -->
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 3h-3v7.5H3v3h7.5V21h3v-7.5H21v-3h-7.5z"/></svg>
+            </span>
+            <span>Clinic<b>Hatyai</b></span>
+          </a>
+          <p class="footer-about" data-th="เว็บรวบรวมคลินิกในจังหวัดสงขลาที่ใหญ่ที่สุด ช่วยให้คุณค้นหา เปรียบเทียบ และจองคิวคลินิกได้ง่ายในที่เดียว"
+             data-en="Songkhla's largest clinic directory — helping you search, compare and book clinics easily, all in one place.">
+            เว็บรวบรวมคลินิกในจังหวัดสงขลาที่ใหญ่ที่สุด ช่วยให้คุณค้นหา เปรียบเทียบ และจองคิวคลินิกได้ง่ายในที่เดียว</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Line">L</a>
+            <a href="#" aria-label="Instagram">◎</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-th="สำรวจ" data-en="Explore">สำรวจ</h4>
+          <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+          <a href="clinics.html" data-th="ค้นหาคลินิก" data-en="Find Clinics">ค้นหาคลินิก</a>
+          <a href="index.html#categories" data-th="หมวดหมู่คลินิก" data-en="Categories">หมวดหมู่คลินิก</a>
+          <a href="clinics.html?sort=rating" data-th="คลินิกยอดนิยม" data-en="Top clinics">คลินิกยอดนิยม</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-th="เจ้าของคลินิก" data-en="Clinic owners">เจ้าของคลินิก</h4>
+          <a href="for-owners.html#register" data-th="ลงทะเบียนคลินิก" data-en="List your clinic">ลงทะเบียนคลินิก</a>
+          <a href="for-owners.html#pricing" data-th="แพ็กเกจโฆษณา" data-en="Ad packages">แพ็กเกจโฆษณา</a>
+          <a href="for-owners.html#landing" data-th="ตัวอย่าง Landing Page" data-en="Landing page demo">ตัวอย่าง Landing Page</a>
+          <a href="for-owners.html#faq" data-th="คำถามที่พบบ่อย" data-en="FAQ">คำถามที่พบบ่อย</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-th="ติดต่อ" data-en="Contact">ติดต่อ</h4>
+          <a href="mailto:hello@clinichatyai.com">hello@clinichatyai.com</a>
+          <a href="tel:074000000">074-000-000</a>
+          <a href="#" data-th="อ.หาดใหญ่ จ.สงขลา" data-en="Hat Yai, Songkhla">อ.หาดใหญ่ จ.สงขลา</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span class="js-year">2026</span> ClinicHatyai.com ·
+          <span data-th="สงวนลิขสิทธิ์" data-en="All rights reserved">สงวนลิขสิทธิ์</span></span>
+        <span>
+          <a href="admin.html" data-th="ผู้ดูแลระบบ" data-en="Admin">ผู้ดูแลระบบ</a>
+          <span style="margin:0 8px;opacity:.4">·</span>
+          <span data-th="ข้อมูลคลินิกเป็นตัวอย่างสำหรับสาธิต"
+                data-en="Clinic data is sample content for demo">ข้อมูลคลินิกเป็นตัวอย่างสำหรับสาธิต</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/articles.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var id = new URLSearchParams(location.search).get('id');
+      var clinic = CH.clinicById(id) || CH.data.CLINICS[0];
+      var detailMap = null;
+      var AVA = ['#468dff', '#6f78ef', '#ff6f9c', '#8b6cff', '#ffab2e', '#15a8d8'];
+
+      function avatarColor(name) {
+        var s = 0;
+        for (var i = 0; i < name.length; i++) s += name.charCodeAt(i);
+        return AVA[s % AVA.length];
+      }
+
+      function fmtDate(iso) {
+        var d = new Date(iso);
+        var mTh = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+        var mEn = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+        if (CH.lang() === 'en') return mEn[d.getMonth()] + ' ' + d.getDate() + ', ' + d.getFullYear();
+        return d.getDate() + ' ' + mTh[d.getMonth()] + ' ' + d.getFullYear();
+      }
+
+      function ratingDist(r) {
+        var p5 = Math.min(95, Math.max(42, Math.round((r - 2.8) * 55)));
+        var rest = 100 - p5;
+        var p4 = Math.round(rest * 0.62);
+        var p3 = Math.round((rest - p4) * 0.62);
+        var p2 = Math.round((rest - p4 - p3) * 0.6);
+        var p1 = rest - p4 - p3 - p2;
+        return [p5, p4, p3, p2, p1];
+      }
+
+      /* ---------- SEO: ตั้งค่า title/meta/JSON-LD จากข้อมูล SEO ของคลินิก ---------- */
+      function setMeta(name, content) {
+        var m = document.querySelector('meta[name="' + name + '"]');
+        if (!m) {
+          m = document.createElement('meta');
+          m.setAttribute('name', name);
+          document.head.appendChild(m);
+        }
+        m.setAttribute('content', content || '');
+      }
+      function setMetaProp(prop, content) {
+        var m = document.querySelector('meta[property="' + prop + '"]');
+        if (!m) {
+          m = document.createElement('meta');
+          m.setAttribute('property', prop);
+          document.head.appendChild(m);
+        }
+        m.setAttribute('content', content || '');
+      }
+      function setCanonical(href) {
+        var l = document.querySelector('link[rel="canonical"]');
+        if (!l) {
+          l = document.createElement('link');
+          l.setAttribute('rel', 'canonical');
+          document.head.appendChild(l);
+        }
+        l.setAttribute('href', href);
+      }
+      function applySeo(clinic) {
+        var L = CH.lang();
+        var seo = clinic.seo || {};
+        var cat = CH.categoryById(clinic.category);
+        var title = seo.title || (clinic.name[L] + ' — ClinicHatyai');
+        document.title = title;
+        var desc = seo.description
+          || (clinic.about ? String(clinic.about[L]).slice(0, 155) : clinic.name[L]);
+        setMeta('description', desc);
+        var kw = [].concat(seo.keywords || [], seo.tags || []);
+        if (kw.length) setMeta('keywords', kw.join(', '));
+        // canonical URL — สำคัญสำหรับ SEO
+        var canonical = 'https://www.clinichatyai.com/clinic-detail.html?id=' + clinic.id;
+        setCanonical(canonical);
+        // Open Graph (Facebook, LINE)
+        var ogImage = clinic.image || 'https://www.clinichatyai.com/og-image.png';
+        setMetaProp('og:type', 'website');
+        setMetaProp('og:title', title);
+        setMetaProp('og:description', desc);
+        setMetaProp('og:url', canonical);
+        setMetaProp('og:image', ogImage);
+        setMetaProp('og:site_name', 'ClinicHatyai');
+        // Twitter Card
+        setMeta('twitter:card', 'summary_large_image');
+        setMeta('twitter:title', title);
+        setMeta('twitter:description', desc);
+        setMeta('twitter:image', ogImage);
+        // JSON-LD — ช่วยให้ Google และผู้ช่วย AI เข้าใจข้อมูลคลินิก
+        var ld = {
+          '@context': 'https://schema.org',
+          '@type': 'MedicalClinic',
+          name: clinic.name[L],
+          description: desc,
+          telephone: clinic.phone,
+          address: {
+            '@type': 'PostalAddress', streetAddress: clinic.address[L],
+            addressLocality: 'หาดใหญ่', addressRegion: 'สงขลา', addressCountry: 'TH'
+          },
+          geo: { '@type': 'GeoCoordinates', latitude: clinic.lat, longitude: clinic.lng },
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: clinic.rating, reviewCount: clinic.reviews
+          },
+          medicalSpecialty: cat[L],
+          url: location.href
+        };
+        if (clinic.image) ld.image = clinic.image;
+        var s = document.getElementById('ldJson');
+        if (!s) {
+          s = document.createElement('script');
+          s.id = 'ldJson';
+          s.type = 'application/ld+json';
+          document.head.appendChild(s);
+        }
+        s.textContent = JSON.stringify(ld);
+      }
+
+      /* ---------- คลินิกไม่พบ ---------- */
+      if (!CH.clinicById(id)) {
+        document.getElementById('detailRoot').innerHTML =
+          '<div class="empty-state"><div class="em">🔍</div>'
+          + '<h3>' + CH.t('ไม่พบคลินิกที่คุณค้นหา', 'Clinic not found') + '</h3>'
+          + '<p>' + CH.t('คลินิกนี้อาจถูกย้ายหรือลบไปแล้ว', 'This clinic may have moved or been removed.') + '</p>'
+          + '<a class="btn btn-primary mt-16" href="clinics.html">'
+          + CH.t('กลับไปค้นหาคลินิก', 'Back to search') + '</a></div>';
+        return;
+      }
+
+      /* ---------- เรนเดอร์หน้า ---------- */
+      function render() {
+        var cat = CH.categoryById(clinic.category);
+        var area = CH.areaById(clinic.area);
+        var st = CH.openStatus(clinic);
+        var L = CH.lang();
+        applySeo(clinic);
+        var dist = ratingDist(clinic.rating);
+        var reviews = CH.reviews.listFor(clinic.id);
+
+        /* บริการ */
+        var services = clinic.services[L].map(function (s) {
+          return '<li>' + CH.esc(s) + '</li>';
+        }).join('');
+
+        /* ตารางเวลาทำการ */
+        var today = CH.todayIndex();
+        var hoursRows = clinic.hours.map(function (h, i) {
+          var val = h ? (h[0] + ' - ' + h[1]) : CH.t('ปิด', 'Closed');
+          return '<tr class="' + (i === today ? 'today' : '') + '"><td>' + CH.DAYS[L][i]
+            + '</td><td>' + val + '</td></tr>';
+        }).join('');
+
+        /* แถบคะแนน */
+        var bars = dist.map(function (p, i) {
+          return '<div class="bar-row"><span class="bl">' + (5 - i) + '</span>'
+            + '<div class="bar-track"><div class="bar-fill" style="width:' + p + '%"></div></div>'
+            + '<span class="bc">' + p + '%</span></div>';
+        }).join('');
+
+        /* รายการรีวิว */
+        var reviewItems = reviews.map(function (rv) {
+          var nm = rv.name.trim();
+          return '<div class="review">'
+            + '<div class="avatar" style="background:' + avatarColor(nm) + '">'
+            + CH.esc(nm.charAt(0).toUpperCase()) + '</div>'
+            + '<div style="flex:1">'
+            + '<div class="review-head"><span class="name">' + CH.esc(nm) + '</span>'
+            + '<span class="date">' + (rv.date ? fmtDate(rv.date) : CH.t('เมื่อสักครู่', 'just now')) + '</span></div>'
+            + CH.starsHtml(rv.rating)
+            + '<p>' + CH.esc(rv[L] || rv.th || rv.en) + '</p></div></div>';
+        }).join('');
+
+        /* คลินิกใกล้เคียง */
+        var related = CH.data.CLINICS.filter(function (c) {
+          return c.category === clinic.category && c.id !== clinic.id;
+        }).slice(0, 3);
+        var relatedHtml = related.length ? (
+          '<div class="section-head mt-32" style="margin-bottom:20px"><h2 style="font-size:24px">'
+          + CH.t('คลินิก' + cat.th + 'อื่นๆ ในหาดใหญ่', 'Other ' + cat.en + ' clinics in Hat Yai')
+          + '</h2></div><div class="clinic-grid">'
+          + related.map(function (c) { return CH.clinicCardHtml(c); }).join('')
+          + '</div>') : '';
+
+        /* badges */
+        var badges = '';
+        if (clinic.verified) badges += '<span class="badge badge-verified">✔ ' + CH.t('ยืนยันแล้ว', 'Verified') + '</span>';
+        if (clinic.promoted) badges += '<span class="badge badge-promoted">★ ' + CH.t('คลินิกแนะนำ', 'Featured') + '</span>';
+        badges += '<span class="badge ' + (st.open ? 'badge-open' : 'badge-closed') + '"><span class="dot"></span>'
+          + CH.esc(st.text) + '</span>';
+
+        /* รูปหน้าปก — ใช้รูปจริงถ้ามี ไม่งั้นใช้พื้นไล่สีตามหมวดหมู่ */
+        var heroHtml = clinic.image
+          ? '<div class="detail-hero" style="background-image:url(' + clinic.image
+            + ');background-size:cover;background-position:center"></div>'
+          : '<div class="detail-hero" style="' + CH.coverStyle(cat.color) + '"><span>'
+            + cat.emoji + '</span></div>';
+
+        /* กล่องเขียนรีวิว — ต้องเข้าสู่ระบบด้วยอีเมลก่อน */
+        var user = CH.auth.user();
+        var starInputs = '<div class="star-input">'
+          + '<input type="radio" name="rv" id="rv5" value="5"><label for="rv5">★</label>'
+          + '<input type="radio" name="rv" id="rv4" value="4"><label for="rv4">★</label>'
+          + '<input type="radio" name="rv" id="rv3" value="3"><label for="rv3">★</label>'
+          + '<input type="radio" name="rv" id="rv2" value="2"><label for="rv2">★</label>'
+          + '<input type="radio" name="rv" id="rv1" value="1"><label for="rv1">★</label></div>';
+        var reviewBox;
+        if (user) {
+          reviewBox = '<div class="mt-24" style="background:var(--primary-50);border-radius:var(--r-md);padding:20px">'
+            + '<h4 style="margin-bottom:12px">' + CH.t('เขียนรีวิวของคุณ', 'Write your review') + '</h4>'
+            + '<div class="review-as">'
+            +   '<span class="avatar-sm">' + CH.esc((user.name || user.email).charAt(0).toUpperCase()) + '</span>'
+            +   '<div><div style="font-weight:600;color:var(--ink)">' + CH.esc(user.name || '') + '</div>'
+            +   '<div class="ra-email">' + CH.esc(user.email) + ' · '
+            +     CH.t('ยืนยันอีเมลแล้ว', 'email verified') + '</div></div></div>'
+            + '<form id="reviewForm">'
+            +   '<div class="field"><label>' + CH.t('ให้คะแนน', 'Your rating') + '</label>' + starInputs + '</div>'
+            +   '<div class="field"><label>' + CH.t('ความคิดเห็น', 'Your comment') + '</label>'
+            +     '<textarea class="textarea" id="rvText" required '
+            +     'placeholder="' + CH.t('เล่าประสบการณ์ของคุณกับคลินิกนี้',
+                  'Share your experience with this clinic') + '"></textarea></div>'
+            +   '<button class="btn btn-primary" type="submit">'
+            +     CH.t('ส่งรีวิว', 'Submit review') + '</button>'
+            + '</form></div>';
+        } else {
+          reviewBox = '<div class="login-gate mt-24">'
+            + '<div class="lg-icon">🔒</div>'
+            + '<h4>' + CH.t('เข้าสู่ระบบเพื่อเขียนรีวิว', 'Sign in to write a review') + '</h4>'
+            + '<p>' + CH.t('ยืนยันตัวตนด้วยอีเมลก่อนให้คะแนนและรีวิว เพื่อให้รีวิวน่าเชื่อถือ',
+                'Verify your email before rating and reviewing so reviews stay trustworthy.') + '</p>'
+            + '<button class="btn btn-primary" id="reviewLoginBtn">✉️ '
+            +   CH.t('เข้าสู่ระบบด้วยอีเมล', 'Sign in with email') + '</button></div>';
+        }
+
+        document.getElementById('detailRoot').innerHTML = ''
+          + '<div class="breadcrumb">'
+          +   '<a href="index.html">' + CH.t('หน้าแรก', 'Home') + '</a><span>›</span>'
+          +   '<a href="clinics.html?cat=' + clinic.category + '">' + CH.esc(cat[L]) + '</a><span>›</span>'
+          +   '<span>' + CH.esc(clinic.name[L]) + '</span>'
+          + '</div>'
+
+          + heroHtml
+
+          + '<div class="detail-title-row">'
+          +   '<h1>' + CH.esc(clinic.name[L]) + '</h1>'
+          + '</div>'
+          + '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px">' + badges + '</div>'
+          + '<div class="clinic-meta" style="font-size:15px;margin-top:6px">'
+          +   '<span class="rating">' + CH.starsHtml(clinic.rating, 'lg')
+          +   '<span class="score" style="font-size:18px">' + clinic.rating.toFixed(1) + '</span>'
+          +   '<span class="count">(' + clinic.reviews + ' ' + CH.t('รีวิว', 'reviews') + ')</span></span>'
+          +   '<span style="margin:0 8px">·</span>'
+          +   '<span style="color:' + cat.color + ';font-weight:600">' + cat.emoji + ' ' + CH.esc(cat[L]) + '</span>'
+          + '</div>'
+
+          + '<div class="detail-grid mt-24">'
+
+          /* ---- คอลัมน์หลัก ---- */
+          +   '<div>'
+          +     '<div class="info-card">'
+          +       '<h3>' + CH.t('เกี่ยวกับคลินิก', 'About this clinic') + '</h3>'
+          +       '<p>' + CH.esc(clinic.about[L]) + '</p>'
+          +       '<div class="clinic-tags mt-16">'
+          +         clinic.tags[L].map(function (t) { return '<span class="tag">' + CH.esc(t) + '</span>'; }).join('')
+          +       '</div>'
+          +     '</div>'
+
+          +     '<div class="info-card">'
+          +       '<h3>' + CH.t('บริการของคลินิก', 'Services') + '</h3>'
+          +       '<ul class="service-list">' + services + '</ul>'
+          +     '</div>'
+
+          +     (clinic.gallery && clinic.gallery.length
+              ? '<div class="info-card">'
+                + '<h3>📸 ' + CH.t('รูปภาพคลินิก', 'Clinic photos') + '</h3>'
+                + '<div class="gallery-grid">'
+                + clinic.gallery.map(function (img) {
+                    return '<a class="gallery-tile" href="' + img
+                      + '" target="_blank" rel="noopener" style="background-image:url('
+                      + img + ')"></a>';
+                  }).join('')
+                + '</div></div>'
+              : '')
+
+          +     '<div class="info-card">'
+          +       '<h3>' + CH.t('เวลาทำการ', 'Opening hours') + '</h3>'
+          +       '<table class="hours-table">' + hoursRows + '</table>'
+          +     '</div>'
+
+          +     '<div class="info-card">'
+          +       '<h3>' + CH.t('ที่ตั้ง & แผนที่', 'Location & map') + '</h3>'
+          +       '<div class="info-row"><div class="ico">' + CH.ICONS.pin + '</div>'
+          +         '<div><div class="lbl">' + CH.t('ที่อยู่', 'Address') + '</div>'
+          +         '<div class="val" style="font-weight:500">' + CH.esc(clinic.address[L]) + '</div></div></div>'
+          +       '<div class="map-wrap mt-16"><div id="detailMap"></div></div>'
+          +       '<a class="btn btn-outline btn-sm mt-16" target="_blank" rel="noopener" '
+          +         'href="https://www.google.com/maps/search/?api=1&query=' + clinic.lat + ',' + clinic.lng + '">'
+          +         '🧭 ' + CH.t('นำทางด้วย Google Maps', 'Directions on Google Maps') + '</a>'
+          +     '</div>'
+
+          +     '<div class="info-card" id="reviewCard">'
+          +       '<h3>' + CH.t('รีวิว & คะแนน', 'Reviews & ratings') + '</h3>'
+          +       '<div class="review-summary">'
+          +         '<div class="big-score"><div class="num">' + clinic.rating.toFixed(1) + '</div>'
+          +           CH.starsHtml(clinic.rating, 'lg')
+          +           '<div class="muted" style="font-size:13px;margin-top:4px">'
+          +           clinic.reviews + ' ' + CH.t('รีวิว', 'reviews') + '</div></div>'
+          +         '<div>' + bars + '</div>'
+          +       '</div>'
+          +       '<div id="reviewList">' + reviewItems + '</div>'
+          +       reviewBox
+          +     '</div>'
+
+          +     relatedHtml
+          +   '</div>'
+
+          /* ---- คอลัมน์ข้าง (จองคิว) ---- */
+          +   '<aside>'
+          +     '<div class="sticky-card">'
+          +       '<h3 style="display:flex;align-items:center;gap:8px">'
+          +         '<span style="color:var(--primary)">' + CH.ICONS.cal + '</span>'
+          +         CH.t('จองคิวออนไลน์', 'Book an appointment') + '</h3>'
+          +       '<p class="muted" style="font-size:13.5px;margin:4px 0 14px">'
+          +         CH.t('เลือกวันและเวลา จองได้เลยไม่ต้องโทร', 'Pick a date and time — book without calling.') + '</p>'
+          +       '<form id="bookForm">'
+          +         '<div class="field"><label>' + CH.t('วันที่นัด', 'Appointment date')
+          +           + ' <span class="req">*</span></label>'
+          +           '<input type="date" class="input" id="bkDate" required></div>'
+          +         '<div class="field"><label>' + CH.t('เวลา', 'Time') + ' <span class="req">*</span></label>'
+          +           '<select class="select" id="bkTime" required></select></div>'
+          +         '<div class="field"><label>' + CH.t('ชื่อผู้จอง', 'Your name')
+          +           + ' <span class="req">*</span></label>'
+          +           '<input class="input" id="bkName" required></div>'
+          +         '<div class="field"><label>' + CH.t('เบอร์โทร', 'Phone')
+          +           + ' <span class="req">*</span></label>'
+          +           '<input class="input" id="bkPhone" type="tel" required></div>'
+          +         '<button class="btn btn-primary btn-block" type="submit">'
+          +           CH.t('ยืนยันการจองคิว', 'Confirm booking') + '</button>'
+          +       '</form>'
+          +       '<div style="border-top:1px solid var(--line);margin-top:18px;padding-top:16px">'
+          +         '<div class="info-row" style="border:none;padding:6px 0">'
+          +           '<div class="ico">' + CH.ICONS.phone + '</div>'
+          +           '<div><div class="lbl">' + CH.t('โทรศัพท์', 'Phone') + '</div>'
+          +           '<div class="val">' + CH.esc(clinic.phone) + '</div></div></div>'
+          +         '<div class="info-row" style="border:none;padding:6px 0">'
+          +           '<div class="ico">' + CH.ICONS.chat + '</div>'
+          +           '<div><div class="lbl">LINE</div>'
+          +           '<div class="val">' + CH.esc(clinic.line) + '</div></div></div>'
+          +         '<div style="display:flex;gap:8px;margin-top:12px">'
+          +           '<a class="btn btn-outline btn-sm" style="flex:1" href="tel:'
+          +             clinic.phone.replace(/-/g, '') + '">📞 ' + CH.t('โทร', 'Call') + '</a>'
+          +           '<a class="btn btn-outline btn-sm" style="flex:1" href="#" '
+          +             'onclick="CH.toast(\'' + CH.t('เปิดแชต LINE (ตัวอย่าง)', 'Open LINE chat (demo)') + '\');return false">'
+          +             '💬 LINE</a>'
+          +         '</div>'
+          +       '</div>'
+          +     '</div>'
+          +   '</aside>'
+
+          + '</div>';
+
+        buildMap();
+        buildTimeSlots();
+        bindForms();
+      }
+
+      /* ---------- แผนที่ ---------- */
+      function buildMap() {
+        var el = document.getElementById('detailMap');
+        if (!el) return;
+        if (detailMap) { detailMap.remove(); detailMap = null; }
+        detailMap = L.map('detailMap', { scrollWheelZoom: false })
+          .setView([clinic.lat, clinic.lng], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          maxZoom: 19, attribution: '© OpenStreetMap'
+        }).addTo(detailMap);
+        var color = CH.cssColor(CH.categoryById(clinic.category).color);
+        L.circleMarker([clinic.lat, clinic.lng], {
+          radius: 13, color: '#fff', weight: 3, fillColor: color, fillOpacity: 1
+        }).addTo(detailMap).bindPopup(CH.esc(clinic.name[CH.lang()])).openPopup();
+        setTimeout(function () { detailMap.invalidateSize(); }, 80);
+      }
+
+      /* ---------- ช่องเวลาจอง ---------- */
+      function buildTimeSlots() {
+        var dateEl = document.getElementById('bkDate');
+        var timeEl = document.getElementById('bkTime');
+        var today = new Date();
+        var iso = today.toISOString().slice(0, 10);
+        dateEl.min = iso;
+        dateEl.value = iso;
+
+        function refresh() {
+          var d = new Date(dateEl.value + 'T00:00');
+          var idx = (d.getDay() + 6) % 7;
+          var h = clinic.hours[idx];
+          if (!h) {
+            timeEl.innerHTML = '<option value="">'
+              + CH.t('คลินิกปิดวันนี้ — เลือกวันอื่น', 'Closed on this day — pick another') + '</option>';
+            return;
+          }
+          var open = parseInt(h[0], 10), close = parseInt(h[1], 10);
+          var opts = '';
+          for (var t = open; t < close; t++) {
+            var hh = (t < 10 ? '0' : '') + t + ':00';
+            opts += '<option value="' + hh + '">' + hh + ' ' + CH.t('น.', '') + '</option>';
+          }
+          timeEl.innerHTML = opts;
+        }
+        dateEl.addEventListener('change', refresh);
+        refresh();
+      }
+
+      /* ---------- ฟอร์ม ---------- */
+      function bindForms() {
+        // เติมชื่อผู้จองอัตโนมัติถ้าเข้าสู่ระบบแล้ว
+        var u = CH.auth.user();
+        var bkName = document.getElementById('bkName');
+        if (u && bkName && !bkName.value) bkName.value = u.name || '';
+
+        document.getElementById('bookForm').addEventListener('submit', function (e) {
+          e.preventDefault();
+          var date = document.getElementById('bkDate').value;
+          var time = document.getElementById('bkTime').value;
+          var name = document.getElementById('bkName').value.trim();
+          if (!date || !time || !name) return;
+          CH.toast(CH.t(
+            '✅ จองคิวสำเร็จ! คลินิกจะติดต่อยืนยันเร็วๆ นี้',
+            '✅ Booking received! The clinic will confirm shortly.'));
+          e.target.reset();
+          buildTimeSlots();
+        });
+
+        // ปุ่มเข้าสู่ระบบ (กรณียังไม่ล็อกอิน)
+        var loginBtn = document.getElementById('reviewLoginBtn');
+        if (loginBtn) {
+          loginBtn.addEventListener('click', function () { CH.auth.openLogin(); });
+        }
+
+        // ฟอร์มรีวิว (เฉพาะเมื่อเข้าสู่ระบบแล้ว)
+        var rForm = document.getElementById('reviewForm');
+        if (rForm) {
+          rForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var user = CH.auth.user();
+            if (!user) { CH.auth.openLogin(); return; }
+            var rate = document.querySelector('input[name="rv"]:checked');
+            var text = document.getElementById('rvText').value.trim();
+            if (!rate || !text) {
+              CH.toast(CH.t('กรุณาให้คะแนนและเขียนความคิดเห็น', 'Please give a rating and write a comment.'));
+              return;
+            }
+            CH.reviews.add(clinic.id, {
+              name: user.name, email: user.email,
+              rating: parseInt(rate.value, 10), text: text
+            });
+            CH.toast(CH.t('ขอบคุณสำหรับรีวิวของคุณ! 💙', 'Thanks for your review! 💙'));
+            render();
+            var rc = document.getElementById('reviewCard');
+            if (rc && rc.scrollIntoView) rc.scrollIntoView({ behavior: 'smooth' });
+          });
+        }
+      }
+
+      render();
+      document.addEventListener('langchange', render);
+      document.addEventListener('authchange', render);
+    })();
+  </script>
+</body>
+</html>

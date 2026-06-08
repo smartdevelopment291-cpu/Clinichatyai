@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ค้นหาคลินิกในหาดใหญ่ สงขลา — จัดอันดับตามรีวิว | ClinicHatyai</title>
+  <meta name="description" content="ค้นหาและจัดอันดับคลินิกในจังหวัดสงขลาและหาดใหญ่ ตามประเภท พื้นที่ คะแนนรีวิว พร้อมแผนที่ เวลาเปิด-ปิด และจองคิวออนไลน์ ครบทุกประเภทคลินิก">
+  <meta name="keywords" content="ค้นหาคลินิก หาดใหญ่, อันดับคลินิก สงขลา, รีวิวคลินิก, แผนที่คลินิก, คลินิกใกล้ฉัน">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.clinichatyai.com/clinics.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ClinicHatyai">
+  <meta property="og:title" content="ค้นหาคลินิกในหาดใหญ่ สงขลา — จัดอันดับตามรีวิว">
+  <meta property="og:description" content="ค้นหาและจัดอันดับคลินิกในจังหวัดสงขลาและหาดใหญ่ ตามประเภท พื้นที่ และคะแนนรีวิว">
+  <meta property="og:url" content="https://www.clinichatyai.com/clinics.html">
+  <meta property="og:image" content="https://www.clinichatyai.com/og-image.png">
+  <meta property="og:locale" content="th_TH">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ค้นหาคลินิกในหาดใหญ่ สงขลา">
+  <meta name="twitter:description" content="ค้นหาและจัดอันดับคลินิกในสงขลา หาดใหญ่ ตามรีวิวจริง">
+  <meta name="twitter:image" content="https://www.clinichatyai.com/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🩺</text></svg>">
+</head>
+<body data-page="clinics">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="index.html">
+          <img src="logo.png" alt="ClinicHatyai" class="brand-logo">
+        </a>
+        <div class="nav-links">
+          <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+          <a href="clinics.html" class="active" data-th="ค้นหาคลินิก" data-en="Find Clinics">ค้นหาคลินิก</a>
+          <a href="index.html#categories" data-th="หมวดหมู่" data-en="Categories">หมวดหมู่</a>
+          <a href="blog.html" data-th="บทความ" data-en="Articles">บทความ</a>
+          <a href="for-owners.html" data-th="สำหรับเจ้าของคลินิก" data-en="For Clinic Owners">สำหรับเจ้าของคลินิก</a>
+        </div>
+        <div class="nav-spacer"></div>
+        <div class="nav-actions">
+          <span id="authSlot"></span>
+          <div class="lang-toggle">
+            <button data-lang="th">ไทย</button>
+            <button data-lang="en">EN</button>
+          </div>
+          <a class="btn btn-primary btn-sm nav-cta" href="for-owners.html">
+            <span data-th="ลงคลินิกฟรี" data-en="List your clinic">ลงคลินิกฟรี</span>
+          </a>
+          <button class="nav-toggle" aria-label="menu">☰</button>
+        </div>
+      </nav>
+    </div>
+    <div class="mobile-menu">
+      <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+      <a href="clinics.html" data-th="ค้นหาคลินิก" data-en="Find Clinics">ค้นหาคลินิก</a>
+      <a href="index.html#categories" data-th="หมวดหมู่" data-en="Categories">หมวดหมู่</a>
+      <a href="for-owners.html" data-th="สำหรับเจ้าของคลินิก" data-en="For Clinic Owners">สำหรับเจ้าของคลินิก</a>
+    </div>
+  </header>
+
+  <!-- ===== PAGE HERO ===== -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+        <span>›</span>
+        <span data-th="ค้นหาคลินิก" data-en="Find Clinics">ค้นหาคลินิก</span>
+      </div>
+      <h1 data-th="ค้นหา & จัดอันดับคลินิกในสงขลา" data-en="Search & rank clinics in Songkhla">ค้นหา &amp; จัดอันดับคลินิกในสงขลา</h1>
+      <p data-th="กรองตามประเภท พื้นที่ และคะแนน เพื่อดูอันดับคลินิกที่ดีที่สุดในแต่ละหมวด"
+         data-en="Filter by category, area and rating to see the best-ranked clinics in each group.">
+        กรองตามประเภท พื้นที่ และคะแนน เพื่อดูอันดับคลินิกที่ดีที่สุดในแต่ละหมวด</p>
+      <form class="searchbar" id="topSearch" style="margin-top:18px;max-width:620px">
+        <div class="search-field">
+          <span id="searchIcon"></span>
+          <input type="text" id="kw" data-th-ph="ค้นหาชื่อคลินิก อาการ หรือบริการ"
+                 data-en-ph="Search clinic name, symptom or service" placeholder="ค้นหาชื่อคลินิก อาการ หรือบริการ">
+        </div>
+        <button type="submit" class="btn btn-primary">
+          <span data-th="ค้นหา" data-en="Search">ค้นหา</span>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== RESULTS ===== -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="search-layout">
+
+        <!-- FILTERS -->
+        <aside class="filter-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <strong data-th="ตัวกรอง" data-en="Filters">ตัวกรอง</strong>
+            <button id="resetBtn" class="btn-ghost" style="font-size:13px;color:var(--accent-dark)"
+                    data-th="ล้างทั้งหมด" data-en="Clear all">ล้างทั้งหมด</button>
+          </div>
+
+          <div class="filter-group">
+            <h4 data-th="ประเภทคลินิก" data-en="Category">ประเภทคลินิก</h4>
+            <div id="catFilters"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4 data-th="พื้นที่" data-en="Area">พื้นที่</h4>
+            <div id="areaFilters"></div>
+          </div>
+
+          <div class="filter-group">
+            <h4 data-th="คะแนนรีวิว" data-en="Rating">คะแนนรีวิว</h4>
+            <label class="filter-opt"><input type="radio" name="rating" value="0" checked>
+              <span data-th="ทุกคะแนน" data-en="Any rating">ทุกคะแนน</span></label>
+            <label class="filter-opt"><input type="radio" name="rating" value="4.5">
+              <span>★ 4.5 <span data-th="ขึ้นไป" data-en="& up">ขึ้นไป</span></span></label>
+            <label class="filter-opt"><input type="radio" name="rating" value="4">
+              <span>★ 4.0 <span data-th="ขึ้นไป" data-en="& up">ขึ้นไป</span></span></label>
+          </div>
+
+          <div class="filter-group">
+            <h4 data-th="ระดับราคา" data-en="Price level">ระดับราคา</h4>
+            <label class="filter-opt"><input type="checkbox" class="price-f" value="1"><span>฿ <span data-th="ประหยัด" data-en="Budget">ประหยัด</span></span></label>
+            <label class="filter-opt"><input type="checkbox" class="price-f" value="2"><span>฿฿ <span data-th="ปานกลาง" data-en="Mid-range">ปานกลาง</span></span></label>
+            <label class="filter-opt"><input type="checkbox" class="price-f" value="3"><span>฿฿฿ <span data-th="พรีเมียม" data-en="Premium">พรีเมียม</span></span></label>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-opt"><input type="checkbox" id="openNow">
+              <span data-th="เปิดอยู่ตอนนี้" data-en="Open now">เปิดอยู่ตอนนี้</span></label>
+            <label class="filter-opt"><input type="checkbox" id="verifiedOnly">
+              <span data-th="คลินิกยืนยันตัวตนแล้ว" data-en="Verified clinics only">คลินิกยืนยันตัวตนแล้ว</span></label>
+          </div>
+        </aside>
+
+        <!-- MAIN -->
+        <div>
+          <div class="results-bar">
+            <div class="count-txt">
+              <b id="resultCount">0</b> <span data-th="คลินิกที่พบ" data-en="clinics found">คลินิกที่พบ</span>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <div class="view-toggle">
+                <button id="listViewBtn" class="active" data-th="รายการ" data-en="List">รายการ</button>
+                <button id="mapViewBtn" data-th="แผนที่" data-en="Map">แผนที่</button>
+              </div>
+              <select class="sort-select" id="sortSel">
+                <option value="recommended" data-th="แนะนำ" data-en="Recommended">แนะนำ</option>
+                <option value="rating" data-th="คะแนนสูงสุด" data-en="Highest rated">คะแนนสูงสุด</option>
+                <option value="reviews" data-th="รีวิวมากที่สุด" data-en="Most reviewed">รีวิวมากที่สุด</option>
+                <option value="name" data-th="ชื่อ ก-ฮ / A-Z" data-en="Name A-Z">ชื่อ ก-ฮ / A-Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="activeChips" class="chips" style="margin-bottom:16px"></div>
+
+          <div id="listView">
+            <div class="clinic-grid" id="resultGrid"></div>
+            <div class="empty-state hidden" id="emptyState">
+              <div class="em">🔍</div>
+              <h3 data-th="ไม่พบคลินิกที่ตรงกับเงื่อนไข" data-en="No clinics match your filters">ไม่พบคลินิกที่ตรงกับเงื่อนไข</h3>
+              <p data-th="ลองปรับตัวกรองหรือล้างเงื่อนไขการค้นหา" data-en="Try adjusting or clearing your filters.">
+                ลองปรับตัวกรองหรือล้างเงื่อนไขการค้นหา</p>
+            </div>
+          </div>
+
+          <div id="mapView" class="hidden">
+            <div class="map-wrap"><div id="map"></div></div>
+            <p class="muted mt-8" style="font-size:13px"
+               data-th="แตะที่หมุดบนแผนที่เพื่อดูข้อมูลคลินิก" data-en="Tap a pin on the map to see clinic details.">
+              แตะที่หมุดบนแผนที่เพื่อดูข้อมูลคลินิก</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 3h-3v7.5H3v3h7.5V21h3v-7.5H21v-3h-7.5z"/></svg>
+            </span>
+            <span>Clinic<b>Hatyai</b></span>
+          </a>
+          <p class="footer-about" data-th="เว็บรวบรวมคลินิกในจังหวัดสงขลาที่ใหญ่ที่สุด ช่วยให้คุณค้นหา เปรียบเทียบ และจองคิวคลินิกได้ง่ายในที่เดียว"
+             data-en="Songkhla's largest clinic directory — helping you search, compare and book clinics easily, all in one place.">
+            เว็บรวบรวมคลินิกในจังหวัดสงขลาที่ใหญ่ที่สุด ช่วยให้คุณค้นหา เปรียบเทียบ และจองคิวคลินิกได้ง่ายในที่เดียว</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Facebook">f</a>
+            <a href="#" aria-label="Line">L</a>
+            <a href="#" aria-label="Instagram">◎</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-th="สำรวจ" data-en="Explore">สำรวจ</h4>
+          <a href="index.html" data-th="หน้าแรก" data-en="Home">หน้าแรก</a>
+          <a href="clinics.html" data-th="ค้นหาคลินิก" data-en="Find Clinics">ค้นหาคลินิก</a>
+          <a href="index.html#categories" data-th="หมวดหมู่คลินิก" data-en="Categories">หมวดหมู่คลินิก</a>
+          <a href="clinics.html?sort=rating" data-th="คลินิกยอดนิยม" data-en="Top clinics">คลินิกยอดนิยม</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-th="เจ้าของคลินิก" data-en="Clinic owners">เจ้าของคลินิก</h4>
+          <a href="for-owners.html#register" data-th="ลงทะเบียนคลินิก" data-en="List your clinic">ลงทะเบียนคลินิก</a>
+          <a href="for-owners.html#pricing" data-th="แพ็กเกจโฆษณา" data-en="Ad packages">แพ็กเกจโฆษณา</a>
+          <a href="for-owners.html#landing" data-th="ตัวอย่าง Landing Page" data-en="Landing page demo">ตัวอย่าง Landing Page</a>
+          <a href="for-owners.html#faq" data-th="คำถามที่พบบ่อย" data-en="FAQ">คำถามที่พบบ่อย</a>
+        </div>
+        <div class="footer-col">
+          <h4 data-th="ติดต่อ" data-en="Contact">ติดต่อ</h4>
+          <a href="mailto:hello@clinichatyai.com">hello@clinichatyai.com</a>
+          <a href="tel:074000000">074-000-000</a>
+          <a href="#" data-th="อ.หาดใหญ่ จ.สงขลา" data-en="Hat Yai, Songkhla">อ.หาดใหญ่ จ.สงขลา</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span class="js-year">2026</span> ClinicHatyai.com ·
+          <span data-th="สงวนลิขสิทธิ์" data-en="All rights reserved">สงวนลิขสิทธิ์</span></span>
+        <span>
+          <a href="admin.html" data-th="ผู้ดูแลระบบ" data-en="Admin">ผู้ดูแลระบบ</a>
+          <span style="margin:0 8px;opacity:.4">·</span>
+          <span data-th="ข้อมูลคลินิกเป็นตัวอย่างสำหรับสาธิต"
+                data-en="Clinic data is sample content for demo">ข้อมูลคลินิกเป็นตัวอย่างสำหรับสาธิต</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/articles.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var state = {
+        q: params.get('q') || '',
+        cats: new Set(params.get('cat') ? [params.get('cat')] : []),
+        areas: new Set(),
+        minRating: 0,
+        prices: new Set(),
+        openNow: false,
+        verified: false,
+        sort: params.get('sort') || 'recommended',
+        view: 'list'
+      };
+
+      var map = null, markerLayer = null, mapInit = false;
+
+      /* ---- สร้างตัวกรอง ---- */
+      function buildFilters() {
+        document.getElementById('catFilters').innerHTML = CH.data.CATEGORIES.map(function (c) {
+          return '<label class="filter-opt"><input type="checkbox" class="cat-f" value="' + c.id + '"'
+            + (state.cats.has(c.id) ? ' checked' : '') + '>'
+            + '<span>' + c.emoji + ' ' + CH.esc(c[CH.lang()]) + '</span>'
+            + '<span class="ct">' + CH.catCount(c.id) + '</span></label>';
+        }).join('');
+        document.getElementById('areaFilters').innerHTML = CH.data.AREAS.map(function (a) {
+          var n = CH.data.CLINICS.filter(function (c) { return c.area === a.id; }).length;
+          return '<label class="filter-opt"><input type="checkbox" class="area-f" value="' + a.id + '"'
+            + (state.areas.has(a.id) ? ' checked' : '') + '>'
+            + '<span>' + CH.esc(a[CH.lang()]) + '</span>'
+            + '<span class="ct">' + n + '</span></label>';
+        }).join('');
+        bindFilterEvents();
+      }
+
+      function bindFilterEvents() {
+        document.querySelectorAll('.cat-f').forEach(function (el) {
+          el.addEventListener('change', function () {
+            el.checked ? state.cats.add(el.value) : state.cats.delete(el.value);
+            render();
+          });
+        });
+        document.querySelectorAll('.area-f').forEach(function (el) {
+          el.addEventListener('change', function () {
+            el.checked ? state.areas.add(el.value) : state.areas.delete(el.value);
+            render();
+          });
+        });
+      }
+
+      /* ---- กรอง + เรียงลำดับ ---- */
+      function getResults() {
+        var q = state.q.trim().toLowerCase();
+        var list = CH.data.CLINICS.filter(function (c) {
+          if (state.cats.size && !state.cats.has(c.category)) return false;
+          if (state.areas.size && !state.areas.has(c.area)) return false;
+          if (state.minRating && c.rating < state.minRating) return false;
+          if (state.prices.size && !state.prices.has(String(c.price))) return false;
+          if (state.openNow && !CH.openStatus(c).open) return false;
+          if (state.verified && !c.verified) return false;
+          if (q) {
+            var hay = (c.name.th + ' ' + c.name.en + ' ' + c.tags.th.join(' ') + ' '
+              + c.tags.en.join(' ') + ' ' + c.services.th.join(' ') + ' '
+              + c.services.en.join(' ') + ' ' + CH.categoryById(c.category).th + ' '
+              + CH.categoryById(c.category).en).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+        var s = state.sort;
+        list.sort(function (a, b) {
+          if (s === 'rating') return b.rating - a.rating || b.reviews - a.reviews;
+          if (s === 'reviews') return b.reviews - a.reviews;
+          if (s === 'name') return a.name[CH.lang()].localeCompare(b.name[CH.lang()], 'th');
+          // แนะนำ — คลินิกที่จ่ายโฆษณา (adRank) ขึ้นอันดับต้นของหมวด
+          return ((a.adRank || 999) - (b.adRank || 999))
+            || (b.promoted - a.promoted) || (b.rating - a.rating);
+        });
+        return list;
+      }
+
+      /* ---- ป้ายเงื่อนไขที่เลือก ---- */
+      function renderChips() {
+        var chips = [];
+        state.cats.forEach(function (id) {
+          var c = CH.categoryById(id);
+          chips.push({ label: c.emoji + ' ' + c[CH.lang()], type: 'cat', val: id });
+        });
+        state.areas.forEach(function (id) {
+          chips.push({ label: '📍 ' + CH.areaById(id)[CH.lang()], type: 'area', val: id });
+        });
+        if (state.q) chips.push({ label: '“' + state.q + '”', type: 'q' });
+        var box = document.getElementById('activeChips');
+        box.innerHTML = chips.map(function (ch, i) {
+          return '<button class="chip active" data-i="' + i + '">' + CH.esc(ch.label) + ' ✕</button>';
+        }).join('');
+        box.querySelectorAll('.chip').forEach(function (el, i) {
+          el.addEventListener('click', function () {
+            var ch = chips[i];
+            if (ch.type === 'cat') state.cats.delete(ch.val);
+            if (ch.type === 'area') state.areas.delete(ch.val);
+            if (ch.type === 'q') { state.q = ''; document.getElementById('kw').value = ''; }
+            buildFilters(); render();
+          });
+        });
+      }
+
+      /* ---- แสดงผล ---- */
+      function render() {
+        var results = getResults();
+        document.getElementById('resultCount').textContent = results.length;
+        renderChips();
+
+        var grid = document.getElementById('resultGrid');
+        var empty = document.getElementById('emptyState');
+        if (results.length === 0) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+        } else {
+          empty.classList.add('hidden');
+          grid.innerHTML = results.map(function (c, i) {
+            return CH.clinicCardHtml(c, { rank: i + 1 });
+          }).join('');
+        }
+        if (state.view === 'map') renderMap(results);
+      }
+
+      /* ---- แผนที่ ---- */
+      function renderMap(results) {
+        if (!mapInit) {
+          map = L.map('map', { scrollWheelZoom: false }).setView([7.0086, 100.4747], 12);
+          L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '© OpenStreetMap'
+          }).addTo(map);
+          markerLayer = L.layerGroup().addTo(map);
+          mapInit = true;
+        }
+        markerLayer.clearLayers();
+        var bounds = [];
+        results.forEach(function (c) {
+          var cat = CH.categoryById(c.category);
+          var color = CH.cssColor(cat.color);
+          var m = L.circleMarker([c.lat, c.lng], {
+            radius: 11, color: '#fff', weight: 2,
+            fillColor: color, fillOpacity: 1
+          });
+          m.bindPopup(
+            '<div style="min-width:170px;font-family:inherit">'
+            + '<div style="font-weight:700;color:#112038">' + CH.esc(c.name[CH.lang()]) + '</div>'
+            + '<div style="font-size:12px;color:#6c807c;margin:2px 0 6px">' + cat.emoji + ' '
+            + CH.esc(cat[CH.lang()]) + ' · ★ ' + c.rating.toFixed(1) + '</div>'
+            + '<a href="clinic-detail.html?id=' + c.id + '" '
+            + 'style="color:#2f6fe6;font-weight:600;font-size:13px">'
+            + CH.t('ดูรายละเอียด →', 'View details →') + '</a></div>'
+          );
+          markerLayer.addLayer(m);
+          bounds.push([c.lat, c.lng]);
+        });
+        if (bounds.length) map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+        setTimeout(function () { map.invalidateSize(); }, 60);
+      }
+
+      function setView(v) {
+        state.view = v;
+        var isMap = v === 'map';
+        document.getElementById('listView').classList.toggle('hidden', isMap);
+        document.getElementById('mapView').classList.toggle('hidden', !isMap);
+        document.getElementById('listViewBtn').classList.toggle('active', !isMap);
+        document.getElementById('mapViewBtn').classList.toggle('active', isMap);
+        if (isMap) renderMap(getResults());
+      }
+
+      /* ---- เหตุการณ์ ---- */
+      function bindEvents() {
+        document.getElementById('topSearch').addEventListener('submit', function (e) {
+          e.preventDefault();
+          state.q = document.getElementById('kw').value;
+          render();
+        });
+        document.querySelectorAll('input[name="rating"]').forEach(function (el) {
+          el.addEventListener('change', function () { state.minRating = parseFloat(el.value); render(); });
+        });
+        document.querySelectorAll('.price-f').forEach(function (el) {
+          el.addEventListener('change', function () {
+            el.checked ? state.prices.add(el.value) : state.prices.delete(el.value);
+            render();
+          });
+        });
+        document.getElementById('openNow').addEventListener('change', function (e) {
+          state.openNow = e.target.checked; render();
+        });
+        document.getElementById('verifiedOnly').addEventListener('change', function (e) {
+          state.verified = e.target.checked; render();
+        });
+        document.getElementById('sortSel').addEventListener('change', function (e) {
+          state.sort = e.target.value; render();
+        });
+        document.getElementById('listViewBtn').addEventListener('click', function () { setView('list'); });
+        document.getElementById('mapViewBtn').addEventListener('click', function () { setView('map'); });
+        document.getElementById('resetBtn').addEventListener('click', function () {
+          state.q = ''; state.cats.clear(); state.areas.clear();
+          state.minRating = 0; state.prices.clear();
+          state.openNow = false; state.verified = false;
+          document.getElementById('kw').value = '';
+          document.getElementById('openNow').checked = false;
+          document.getElementById('verifiedOnly').checked = false;
+          document.querySelectorAll('.price-f').forEach(function (el) { el.checked = false; });
+          document.querySelector('input[name="rating"][value="0"]').checked = true;
+          buildFilters(); render();
+        });
+      }
+
+      function init() {
+        document.getElementById('searchIcon').innerHTML = CH.ICONS.search;
+        document.getElementById('kw').value = state.q;
+        document.getElementById('sortSel').value = state.sort;
+        buildFilters();
+        bindEvents();
+        render();
+      }
+
+      init();
+      document.addEventListener('langchange', function () {
+        buildFilters();
+        render();
+      });
+    })();
+  </script>
+</body>
+</html>

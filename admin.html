@@ -1,0 +1,1675 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบหลังบ้าน — ClinicHatyai Admin</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🛡️</text></svg>">
+</head>
+<body class="admin-body" data-page="admin">
+
+  <!-- ===== TOPBAR ===== -->
+  <header class="admin-topbar">
+    <div class="container">
+      <nav class="nav">
+        <a class="brand" href="index.html">
+          <img src="logo.png" alt="ClinicHatyai" class="brand-logo">
+        </a>
+        <span class="admin-tag" data-th="ADMIN · ระบบหลังบ้าน" data-en="ADMIN · BACK OFFICE">ADMIN · ระบบหลังบ้าน</span>
+        <div class="nav-spacer"></div>
+        <div class="nav-actions">
+          <div class="lang-toggle">
+            <button data-lang="th">ไทย</button>
+            <button data-lang="en">EN</button>
+          </div>
+          <a class="btn btn-outline btn-sm" href="index.html">
+            <span data-th="กลับสู่เว็บไซต์" data-en="Back to site">กลับสู่เว็บไซต์</span>
+          </a>
+          <button class="btn btn-outline btn-sm hidden" id="adminLogout">
+            <span data-th="ออกจากระบบ" data-en="Log out">ออกจากระบบ</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== LOGIN GATE ===== -->
+  <div id="adminLogin" class="admin-login-wrap">
+    <div class="admin-card">
+      <div class="modal-icon">🛡️</div>
+      <h2 style="font-size:23px" data-th="เข้าสู่ระบบผู้ดูแล" data-en="Administrator sign in">เข้าสู่ระบบผู้ดูแล</h2>
+      <p class="muted" style="font-size:14px;margin:6px 0 16px"
+         data-th="สำหรับทีมงาน ClinicHatyai เท่านั้น" data-en="For the ClinicHatyai team only">
+        สำหรับทีมงาน ClinicHatyai เท่านั้น</p>
+      <div class="demo-creds">
+        <span data-th="บัญชีสาธิต:" data-en="Demo account:">บัญชีสาธิต:</span>
+        <code>admin@clinichatyai.com</code> / <code>admin1234</code>
+      </div>
+      <form id="adminLoginForm">
+        <div class="field">
+          <label data-th="อีเมลผู้ดูแล" data-en="Admin email">อีเมลผู้ดูแล</label>
+          <input class="input" id="admEmail" type="email" required placeholder="admin@clinichatyai.com">
+        </div>
+        <div class="field">
+          <label data-th="รหัสผ่าน" data-en="Password">รหัสผ่าน</label>
+          <input class="input" id="admPass" type="password" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">
+          <span data-th="เข้าสู่ระบบ" data-en="Sign in">เข้าสู่ระบบ</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== DASHBOARD ===== -->
+  <main id="adminDash" class="section-tight hidden">
+    <div class="container">
+      <div style="margin-bottom:18px">
+        <h1 style="font-size:27px" data-th="แผงควบคุมผู้ดูแล" data-en="Admin control panel">แผงควบคุมผู้ดูแล</h1>
+        <p class="muted" data-th="จัดการคลินิก หมวดหมู่ พื้นที่ SEO และรีวิวทั้งหมดของเว็บไซต์"
+           data-en="Manage clinics, categories, areas, SEO and all site reviews.">
+          จัดการคลินิก หมวดหมู่ พื้นที่ SEO และรีวิวทั้งหมดของเว็บไซต์</p>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-tab="clinics"
+                data-th="🏥 จัดการคลินิก" data-en="🏥 Manage clinics">🏥 จัดการคลินิก</button>
+        <button class="admin-tab" data-tab="taxonomy"
+                data-th="🗂️ หมวดหมู่ & พื้นที่" data-en="🗂️ Categories & Areas">🗂️ หมวดหมู่ & พื้นที่</button>
+        <button class="admin-tab" data-tab="ads"
+                data-th="📢 โฆษณาหน้าแรก" data-en="📢 Homepage ads">📢 โฆษณาหน้าแรก</button>
+        <button class="admin-tab" data-tab="articles"
+                data-th="📚 บทความ" data-en="📚 Articles">📚 บทความ</button>
+        <button class="admin-tab" data-tab="reviews"
+                data-th="⭐ จัดการรีวิว" data-en="⭐ Manage reviews">⭐ จัดการรีวิว</button>
+      </div>
+
+      <!-- ===== TAB: CLINICS ===== -->
+      <section id="tabClinics" class="admin-tab-panel">
+        <div id="clinicListView">
+          <div class="admin-stats" id="clStats"></div>
+          <div class="admin-toolbar">
+            <input class="input grow" id="clSearch"
+                   data-th-ph="ค้นหาชื่อคลินิก" data-en-ph="Search clinic name"
+                   placeholder="ค้นหาชื่อคลินิก">
+            <select class="select" id="clCat" style="max-width:220px"></select>
+            <button class="btn btn-primary" id="addClinicBtn">
+              ＋ <span data-th="เพิ่มคลินิกใหม่" data-en="Add new clinic">เพิ่มคลินิกใหม่</span>
+            </button>
+          </div>
+          <div id="clinicList"></div>
+        </div>
+        <div id="clinicEditView" class="hidden"></div>
+      </section>
+
+      <!-- ===== TAB: TAXONOMY ===== -->
+      <section id="tabTaxonomy" class="admin-tab-panel hidden">
+        <div class="tax-grid">
+          <div>
+            <h3 style="font-size:18px;margin-bottom:14px">
+              <span data-th="หมวดหมู่คลินิก" data-en="Clinic categories">หมวดหมู่คลินิก</span></h3>
+            <div id="catManageList"></div>
+            <div class="tax-add">
+              <h5 data-th="➕ เพิ่มหมวดหมู่ใหม่" data-en="➕ Add a new category">➕ เพิ่มหมวดหมู่ใหม่</h5>
+              <div class="form-grid-2">
+                <div class="field"><label data-th="ชื่อหมวดหมู่ (ไทย)" data-en="Name (Thai)">ชื่อหมวดหมู่ (ไทย)</label>
+                  <input class="input" id="nc_th" placeholder="เช่น คลินิกหัวใจ"></div>
+                <div class="field"><label data-th="ชื่อหมวดหมู่ (อังกฤษ)" data-en="Name (English)">ชื่อหมวดหมู่ (อังกฤษ)</label>
+                  <input class="input" id="nc_en" placeholder="e.g. Cardiology"></div>
+              </div>
+              <div class="form-grid-2">
+                <div class="field"><label data-th="ไอคอน (อีโมจิ)" data-en="Icon (emoji)">ไอคอน (อีโมจิ)</label>
+                  <input class="input" id="nc_emoji" maxlength="4" placeholder="🫀"></div>
+                <div class="field"><label data-th="สีประจำหมวด" data-en="Category color">สีประจำหมวด</label>
+                  <div class="swatch-row" id="nc_swatches"></div></div>
+              </div>
+              <button class="btn btn-primary" id="addCatBtn">
+                <span data-th="เพิ่มหมวดหมู่" data-en="Add category">เพิ่มหมวดหมู่</span></button>
+            </div>
+          </div>
+          <div>
+            <h3 style="font-size:18px;margin-bottom:14px">
+              <span data-th="พื้นที่ / ย่าน" data-en="Areas / districts">พื้นที่ / ย่าน</span></h3>
+            <div id="areaManageList"></div>
+            <div class="tax-add">
+              <h5 data-th="➕ เพิ่มพื้นที่ใหม่" data-en="➕ Add a new area">➕ เพิ่มพื้นที่ใหม่</h5>
+              <div class="form-grid-2">
+                <div class="field"><label data-th="ชื่อพื้นที่ (ไทย)" data-en="Area name (Thai)">ชื่อพื้นที่ (ไทย)</label>
+                  <input class="input" id="na_th" placeholder="เช่น ท่าข้าม"></div>
+                <div class="field"><label data-th="ชื่อพื้นที่ (อังกฤษ)" data-en="Area name (English)">ชื่อพื้นที่ (อังกฤษ)</label>
+                  <input class="input" id="na_en" placeholder="e.g. Tha Kham"></div>
+              </div>
+              <button class="btn btn-primary" id="addAreaBtn">
+                <span data-th="เพิ่มพื้นที่" data-en="Add area">เพิ่มพื้นที่</span></button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== TAB: ADS ===== -->
+      <section id="tabAds" class="admin-tab-panel hidden">
+        <div id="adsListView">
+          <div class="admin-stats" id="adStats"></div>
+          <div class="admin-toolbar">
+            <button class="btn btn-primary" id="addAdBtn">
+              ＋ <span data-th="เพิ่มโฆษณาใหม่" data-en="Add new ad">เพิ่มโฆษณาใหม่</span>
+            </button>
+            <p class="muted" style="font-size:13px;margin:0;flex:1"
+               data-th="โฆษณาที่เปิดใช้งานจะแสดงเป็นแบนเนอร์บนหน้าแรก"
+               data-en="Active ads appear as banners on the homepage.">
+              โฆษณาที่เปิดใช้งานจะแสดงเป็นแบนเนอร์บนหน้าแรก</p>
+          </div>
+          <div id="adsManageList"></div>
+        </div>
+        <div id="adsEditView" class="hidden"></div>
+      </section>
+
+      <!-- ===== TAB: ARTICLES ===== -->
+      <section id="tabArticles" class="admin-tab-panel hidden">
+        <div id="artListView">
+          <div class="admin-stats" id="artStats"></div>
+          <div class="admin-toolbar">
+            <input class="input grow" id="artSearch"
+                   data-th-ph="ค้นหาหัวข้อบทความ" data-en-ph="Search article title"
+                   placeholder="ค้นหาหัวข้อบทความ">
+            <select class="select" id="artCat" style="max-width:200px"></select>
+            <button class="btn btn-primary" id="addArticleBtn">
+              ＋ <span data-th="เพิ่มบทความใหม่" data-en="Add new article">เพิ่มบทความใหม่</span>
+            </button>
+          </div>
+          <div id="artList"></div>
+        </div>
+        <div id="artEditView" class="hidden"></div>
+      </section>
+
+      <!-- ===== TAB: REVIEWS ===== -->
+      <section id="tabReviews" class="admin-tab-panel hidden">
+        <div class="admin-stats" id="admStats"></div>
+        <div class="admin-toolbar">
+          <input class="input grow" id="admSearch"
+                 data-th-ph="ค้นหาข้อความรีวิว ชื่อผู้รีวิว หรือคลินิก"
+                 data-en-ph="Search review text, reviewer, or clinic"
+                 placeholder="ค้นหาข้อความรีวิว ชื่อผู้รีวิว หรือคลินิก">
+          <select class="select" id="admClinic" style="max-width:220px"></select>
+          <select class="select" id="admSort" style="max-width:175px">
+            <option value="new" data-th="ใหม่สุดก่อน" data-en="Newest first">ใหม่สุดก่อน</option>
+            <option value="flagged" data-th="น่าสงสัยก่อน" data-en="Flagged first">น่าสงสัยก่อน</option>
+            <option value="low" data-th="คะแนนต่ำสุดก่อน" data-en="Lowest rating first">คะแนนต่ำสุดก่อน</option>
+            <option value="old" data-th="เก่าสุดก่อน" data-en="Oldest first">เก่าสุดก่อน</option>
+          </select>
+          <label class="filter-opt" style="white-space:nowrap;margin:0">
+            <input type="checkbox" id="admFlagged">
+            <span data-th="เฉพาะที่น่าสงสัย" data-en="Flagged only">เฉพาะที่น่าสงสัย</span>
+          </label>
+        </div>
+        <div id="admList"></div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/articles.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function () {
+      var ADMIN_KEY = 'ch_admin';
+      var ADMIN_EMAIL = 'admin@clinichatyai.com';
+      var ADMIN_PASS = 'admin1234';
+      var SWATCHES = ['#468dff', '#ff6f9c', '#8b6cff', '#15a8d8', '#2bb673', '#ffab2e', '#ef6f5b', '#6f78ef'];
+
+      var loginEl = document.getElementById('adminLogin');
+      var dashEl = document.getElementById('adminDash');
+      var logoutBtn = document.getElementById('adminLogout');
+
+      var editorImage = '', editorId = '', editorReviews = [], editorGallery = [];
+      var newCatColor = SWATCHES[0];
+      var editingTax = null;
+      var adEditorImage = '', adEditorId = '';
+      var artEditorImage = '', artEditorId = '';
+      var DEFAULT_HOURS = [['09:00','20:00'],['09:00','20:00'],['09:00','20:00'],
+        ['09:00','20:00'],['09:00','20:00'],['09:00','17:00'], null];
+
+      function isAdmin() {
+        try { return localStorage.getItem(ADMIN_KEY) === '1'; } catch (e) { return false; }
+      }
+      function val(id) { var e = document.getElementById(id); return e ? e.value.trim() : ''; }
+
+      /* ---------- ล็อกอินแอดมิน ---------- */
+      function showDash() {
+        loginEl.classList.add('hidden');
+        dashEl.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        switchTab('clinics');
+      }
+      function showLogin() {
+        loginEl.classList.remove('hidden');
+        dashEl.classList.add('hidden');
+        logoutBtn.classList.add('hidden');
+      }
+      document.getElementById('adminLoginForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (val('admEmail').toLowerCase() === ADMIN_EMAIL
+            && document.getElementById('admPass').value === ADMIN_PASS) {
+          try { localStorage.setItem(ADMIN_KEY, '1'); } catch (e2) {}
+          CH.toast(CH.t('เข้าสู่ระบบผู้ดูแลสำเร็จ', 'Signed in as administrator'));
+          showDash();
+        } else {
+          CH.toast(CH.t('อีเมลหรือรหัสผ่านไม่ถูกต้อง', 'Incorrect email or password'));
+        }
+      });
+      logoutBtn.addEventListener('click', function () {
+        try { localStorage.removeItem(ADMIN_KEY); } catch (e) {}
+        document.getElementById('adminLoginForm').reset();
+        showLogin();
+        CH.toast(CH.t('ออกจากระบบผู้ดูแลแล้ว', 'Signed out of admin'));
+      });
+
+      /* ---------- แท็บ ---------- */
+      function switchTab(name) {
+        document.querySelectorAll('.admin-tab').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-tab') === name);
+        });
+        document.getElementById('tabClinics').classList.toggle('hidden', name !== 'clinics');
+        document.getElementById('tabTaxonomy').classList.toggle('hidden', name !== 'taxonomy');
+        document.getElementById('tabAds').classList.toggle('hidden', name !== 'ads');
+        document.getElementById('tabArticles').classList.toggle('hidden', name !== 'articles');
+        document.getElementById('tabReviews').classList.toggle('hidden', name !== 'reviews');
+        if (name === 'clinics') { closeEditor(); buildClinicCat(); renderClinics(); }
+        else if (name === 'taxonomy') { editingTax = null; renderTaxonomy(); }
+        else if (name === 'ads') { closeAdEditor(); renderAdsList(); }
+        else if (name === 'articles') { closeArtEditor(); buildArtCat(); renderArtList(); }
+        else { buildReviewClinicFilter(); renderReviews(); }
+      }
+      document.querySelectorAll('.admin-tab').forEach(function (b) {
+        b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+      });
+
+      /* ================= แท็บจัดการคลินิก ================= */
+      function catOptions(sel) {
+        return CH.data.CATEGORIES.map(function (c) {
+          return '<option value="' + c.id + '"' + (c.id === sel ? ' selected' : '') + '>'
+            + c.emoji + ' ' + CH.esc(c[CH.lang()]) + '</option>';
+        }).join('');
+      }
+      function areaOptions(sel) {
+        return CH.data.AREAS.map(function (a) {
+          return '<option value="' + a.id + '"' + (a.id === sel ? ' selected' : '') + '>'
+            + CH.esc(a[CH.lang()]) + '</option>';
+        }).join('');
+      }
+      function buildClinicCat() {
+        var sel = document.getElementById('clCat');
+        var cur = sel.value;
+        sel.innerHTML = '<option value="">' + CH.t('ทุกหมวดหมู่', 'All categories') + '</option>'
+          + CH.data.CATEGORIES.map(function (c) {
+            return '<option value="' + c.id + '">' + c.emoji + ' ' + CH.esc(c[CH.lang()]) + '</option>';
+          }).join('');
+        sel.value = cur;
+      }
+
+      function renderClinicStats() {
+        var all = CH.clinics.all();
+        var verified = all.filter(function (c) { return c.verified; }).length;
+        var ads = all.filter(function (c) { return c.adRank; }).length;
+        function card(n, label) {
+          return '<div class="admin-stat"><div class="n">' + n + '</div>'
+            + '<div class="l">' + CH.esc(label) + '</div></div>';
+        }
+        document.getElementById('clStats').innerHTML =
+            card(all.length, CH.t('คลินิกทั้งหมด', 'Total clinics'))
+          + card(CH.clinics.customCount(), CH.t('เพิ่มผ่านระบบหลังบ้าน', 'Added in back office'))
+          + card(verified, CH.t('ยืนยันตัวตนแล้ว', 'Verified'))
+          + card(ads, CH.t('คลินิกโฆษณา (มีอันดับ)', 'Ad clinics (ranked)'));
+      }
+
+      function renderClinics() {
+        renderClinicStats();
+        var L = CH.lang();
+        var q = val('clSearch').toLowerCase();
+        var cat = document.getElementById('clCat').value;
+        var rows = CH.clinics.all().filter(function (c) {
+          if (cat && c.category !== cat) return false;
+          if (q && (c.name.th + ' ' + c.name.en).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        });
+        rows.sort(function (a, b) {
+          return ((a.adRank || 999) - (b.adRank || 999))
+            || a.name[L].localeCompare(b.name[L], 'th');
+        });
+        var box = document.getElementById('clinicList');
+        if (!rows.length) {
+          box.innerHTML = '<div class="empty-state"><div class="em">🏥</div><h3>'
+            + CH.t('ไม่พบคลินิก', 'No clinics found') + '</h3></div>';
+          return;
+        }
+        box.innerHTML = rows.map(function (c) {
+          var ct = CH.categoryById(c.category);
+          var area = CH.areaById(c.area);
+          var coverStyle = c.image ? 'background-image:url(' + c.image + ')' : CH.coverStyle(ct.color);
+          var coverInner = c.image ? '' : ct.emoji;
+          var badges = '';
+          if (c.adRank)
+            badges += '<span class="tag-soft ad">📢 ' + CH.t('อันดับโฆษณา #', 'Ad rank #') + c.adRank + '</span>';
+          if (CH.clinics.isCustom(c.id))
+            badges += '<span class="tag-soft added">' + CH.t('เพิ่มเอง', 'Added') + '</span>';
+          if (c.verified)
+            badges += '<span class="tag-soft">✔ ' + CH.t('ยืนยันแล้ว', 'Verified') + '</span>';
+          if (c.seo && (c.seo.title || c.seo.focusKeyword))
+            badges += '<span class="tag-soft">🔍 ' + CH.t('ตั้งค่า SEO แล้ว', 'SEO set') + '</span>';
+          return '<div class="clinic-row">'
+            + '<div class="cr-cover" style="' + coverStyle + '">' + coverInner + '</div>'
+            + '<div class="cr-main">'
+            +   '<div class="cr-name">' + CH.esc(c.name[L]) + '</div>'
+            +   '<div class="cr-meta">' + ct.emoji + ' ' + CH.esc(ct[L])
+            +     ' · ' + CH.esc(area[L]) + ' · ' + (CH.data.PRICE_LABEL[c.price] || '฿')
+            +     ' · ★ ' + Number(c.rating).toFixed(1) + '</div>'
+            +   '<div class="cr-badges">' + badges + '</div>'
+            + '</div>'
+            + '<div class="cr-actions" data-row="' + c.id + '">'
+            +   '<button class="btn btn-sm btn-outline" data-edit="' + c.id + '">'
+            +     CH.t('แก้ไข', 'Edit') + '</button>'
+            +   '<a class="btn btn-sm btn-outline" href="clinic-detail.html?id=' + c.id
+            +     '" target="_blank" rel="noopener">' + CH.t('ดูหน้า', 'View') + '</a>'
+            +   '<button class="btn btn-sm btn-danger-soft" data-del="' + c.id + '">'
+            +     CH.t('ลบ', 'Delete') + '</button>'
+            + '</div></div>';
+        }).join('');
+      }
+
+      document.getElementById('clinicList').addEventListener('click', function (e) {
+        var ed = e.target.closest('[data-edit]');
+        var del = e.target.closest('[data-del]');
+        var yes = e.target.closest('[data-delyes]');
+        var no = e.target.closest('[data-delno]');
+        if (ed) {
+          openEditor(CH.clinicById(ed.getAttribute('data-edit')));
+        } else if (del) {
+          var box = del.closest('.cr-actions');
+          box.innerHTML = '<span style="font-size:12.5px;color:var(--accent-dark);font-weight:600;align-self:center">'
+            + CH.t('ยืนยันลบ?', 'Delete?') + '</span>'
+            + '<button class="btn btn-sm btn-danger" data-delyes="' + del.getAttribute('data-del') + '">'
+            + CH.t('ลบ', 'Delete') + '</button>'
+            + '<button class="btn btn-sm btn-outline" data-delno="1">'
+            + CH.t('ยกเลิก', 'Cancel') + '</button>';
+        } else if (yes) {
+          CH.clinics.remove(yes.getAttribute('data-delyes'));
+          CH.toast(CH.t('ลบคลินิกเรียบร้อยแล้ว', 'Clinic removed'));
+          renderClinics();
+        } else if (no) {
+          renderClinics();
+        }
+      });
+      document.getElementById('addClinicBtn').addEventListener('click', function () { openEditor(null); });
+      document.getElementById('clSearch').addEventListener('input', renderClinics);
+      document.getElementById('clCat').addEventListener('change', renderClinics);
+
+      /* ---------- ฟอร์มแก้ไข/เพิ่มคลินิก ---------- */
+      function field(label, inner, hint) {
+        return '<div class="field"><label>' + label
+          + (hint ? ' <span class="hint">' + hint + '</span>' : '') + '</label>' + inner + '</div>';
+      }
+      function inp(id, value, type) {
+        return '<input class="input" id="' + id + '" type="' + (type || 'text')
+          + '" value="' + CH.esc(value == null ? '' : value) + '">';
+      }
+      function ta(id, value) {
+        return '<textarea class="textarea" id="' + id + '">' + CH.esc(value || '') + '</textarea>';
+      }
+
+      function openEditor(clinic) {
+        var isNew = !clinic;
+        var c = clinic || {};
+        editorId = isNew ? CH.clinics.genId() : c.id;
+        editorReviews = c.reviewsList || [];
+        editorImage = c.image || '';
+        editorGallery = c.gallery ? c.gallery.slice() : [];
+        var L = CH.lang();
+        var hours = c.hours || DEFAULT_HOURS;
+        var cat = c.category || 'general';
+        var seo = c.seo || {};
+
+        var hoursHtml = '';
+        for (var i = 0; i < 7; i++) {
+          var h = hours[i], on = !!h;
+          hoursHtml += '<div class="hours-row' + (on ? '' : ' is-closed') + '" id="hrow' + i + '">'
+            + '<span class="hr-day">' + CH.DAYS[L][i] + '</span>'
+            + '<label class="hr-chk"><input type="checkbox" id="f_h' + i + '_on"' + (on ? ' checked' : '')
+            + '><span>' + CH.t('เปิด', 'Open') + '</span></label>'
+            + '<input type="time" class="input hr-time" id="f_h' + i + '_open" value="'
+            + (h ? h[0] : '09:00') + '">'
+            + '<input type="time" class="input hr-time" id="f_h' + i + '_close" value="'
+            + (h ? h[1] : '18:00') + '">'
+            + '</div>';
+        }
+
+        var staticHint = (!isNew && CH.clinics.isStatic(c.id))
+          ? '<div class="demo-creds" style="margin-bottom:16px">'
+            + CH.t('นี่คือคลินิกข้อมูลตั้งต้น — การบันทึกจะสร้างเวอร์ชันที่แก้ไขทับ',
+                   'This is a built-in sample clinic — saving creates an edited override.') + '</div>'
+          : '';
+
+        document.getElementById('clinicEditView').innerHTML = ''
+          + '<div class="editor-head">'
+          +   '<h2>' + (isNew ? CH.t('เพิ่มคลินิกใหม่', 'Add new clinic')
+                : CH.t('แก้ไขคลินิก', 'Edit clinic') + ': ' + CH.esc(c.name[L])) + '</h2>'
+          +   '<button class="btn btn-outline btn-sm" id="edBack">← '
+          +     CH.t('กลับไปรายการ', 'Back to list') + '</button>'
+          + '</div>'
+          + staticHint
+
+          /* 1. ข้อมูลพื้นฐาน */
+          + '<div class="form-section"><h4>🏷️ ' + CH.t('ข้อมูลพื้นฐาน', 'Basic information') + '</h4>'
+          +   '<div class="form-grid-2">'
+          +     field(CH.t('ชื่อคลินิก (ไทย)', 'Clinic name (Thai)') + ' <span class="req">*</span>',
+                  inp('f_nameTh', c.name ? c.name.th : ''))
+          +     field(CH.t('ชื่อคลินิก (อังกฤษ)', 'Clinic name (English)'),
+                  inp('f_nameEn', c.name ? c.name.en : ''))
+          +   '</div>'
+          +   '<div class="form-grid-3">'
+          +     field(CH.t('หมวดหมู่', 'Category'),
+                  '<select class="select" id="f_cat">' + catOptions(cat) + '</select>')
+          +     field(CH.t('พื้นที่', 'Area'),
+                  '<select class="select" id="f_area">' + areaOptions(c.area || 'center') + '</select>')
+          +     field(CH.t('ระดับราคา', 'Price level'),
+                  '<select class="select" id="f_price">'
+                  + '<option value="1"' + (c.price === 1 ? ' selected' : '') + '>฿ ' + CH.t('ประหยัด', 'Budget') + '</option>'
+                  + '<option value="2"' + (c.price === 2 || !c.price ? ' selected' : '') + '>฿฿ ' + CH.t('ปานกลาง', 'Mid') + '</option>'
+                  + '<option value="3"' + (c.price === 3 ? ' selected' : '') + '>฿฿฿ ' + CH.t('พรีเมียม', 'Premium') + '</option>'
+                  + '</select>')
+          +   '</div>'
+          + '</div>'
+
+          /* 2. รูปหน้าปก */
+          + '<div class="form-section"><h4>🖼️ ' + CH.t('รูปภาพหน้าปก', 'Cover image') + '</h4>'
+          +   '<span class="size-hint">📐 ' + CH.t('แนะนำขนาด 1200 × 500 px · JPG/PNG · ไม่เกิน 5 MB',
+                  'Recommended 1200 × 500 px · JPG/PNG · max 5 MB') + '</span>'
+          +   '<div class="img-upload" style="margin-top:6px">'
+          +     '<div class="img-preview" id="imgPreview"></div>'
+          +     '<div class="iu-side">'
+          +       '<p>' + CH.t('อัปโหลดรูปหน้าปกคลินิก (แนะนำแนวนอน) หากไม่ใส่ ระบบจะใช้พื้นหลังไล่สีตามหมวดหมู่',
+                  'Upload a cover image (landscape recommended). Without one, a category-colored background is used.') + '</p>'
+          +       '<input type="file" id="f_image" accept="image/*" class="input" style="padding:8px">'
+          +       '<button type="button" class="btn btn-outline btn-sm mt-8" id="imgClear">'
+          +         CH.t('ลบรูป', 'Remove image') + '</button>'
+          +     '</div>'
+          +   '</div>'
+          + '</div>'
+
+          /* 2b. รูปภาพเพิ่มเติม (แกลเลอรี) */
+          + '<div class="form-section"><h4>📸 ' + CH.t('รูปภาพเพิ่มเติม (แกลเลอรี)', 'Additional photos (gallery)') + '</h4>'
+          +   '<span class="size-hint">📐 ' + CH.t('แนะนำขนาด 800 × 600 px · JPG/PNG · ไม่เกิน 5 MB ต่อรูป · เลือกหลายไฟล์พร้อมกันได้',
+                  'Recommended 800 × 600 px · JPG/PNG · max 5 MB each · multiple files supported') + '</span>'
+          +   '<p class="muted" style="font-size:13px;margin:6px 0 4px">'
+          +     CH.t('เช่น รูปบรรยากาศร้าน รูปทีมแพทย์ รูปโปรโมชั่น',
+                  'e.g. clinic interior, team photos, promotion banners') + '</p>'
+          +   '<div class="gallery-grid" id="galleryGrid"></div>'
+          +   '<input type="file" id="f_gallery" accept="image/*" multiple style="display:none">'
+          + '</div>'
+
+          /* 3. ติดต่อ & ที่ตั้ง */
+          + '<div class="form-section"><h4>📍 ' + CH.t('ติดต่อ & ที่ตั้ง', 'Contact & location') + '</h4>'
+          +   field(CH.t('ที่อยู่ (ไทย)', 'Address (Thai)'), inp('f_addrTh', c.address ? c.address.th : ''))
+          +   field(CH.t('ที่อยู่ (อังกฤษ)', 'Address (English)'), inp('f_addrEn', c.address ? c.address.en : ''))
+          +   '<div class="form-grid-2">'
+          +     field(CH.t('เบอร์โทร', 'Phone'), inp('f_phone', c.phone))
+          +     field('LINE', inp('f_line', c.line))
+          +   '</div>'
+          +   '<div class="form-grid-2">'
+          +     field(CH.t('ละติจูด', 'Latitude'), inp('f_lat', c.lat == null ? '' : c.lat),
+                  CH.t('เช่น 7.0086', 'e.g. 7.0086'))
+          +     field(CH.t('ลองจิจูด', 'Longitude'), inp('f_lng', c.lng == null ? '' : c.lng),
+                  CH.t('เช่น 100.4747', 'e.g. 100.4747'))
+          +   '</div>'
+          + '</div>'
+
+          /* 4. รายละเอียด */
+          + '<div class="form-section"><h4>📝 ' + CH.t('รายละเอียดคลินิก', 'Clinic details') + '</h4>'
+          +   '<div class="form-grid-2">'
+          +     field(CH.t('เกี่ยวกับคลินิก (ไทย)', 'About (Thai)'), ta('f_aboutTh', c.about ? c.about.th : ''))
+          +     field(CH.t('เกี่ยวกับคลินิก (อังกฤษ)', 'About (English)'), ta('f_aboutEn', c.about ? c.about.en : ''))
+          +   '</div>'
+          +   '<div class="form-grid-2">'
+          +     field(CH.t('แท็ก (ไทย)', 'Tags (Thai)'),
+                  inp('f_tagsTh', c.tags ? c.tags.th.join(', ') : ''), CH.t('คั่นด้วยจุลภาค ,', 'comma-separated'))
+          +     field(CH.t('แท็ก (อังกฤษ)', 'Tags (English)'),
+                  inp('f_tagsEn', c.tags ? c.tags.en.join(', ') : ''), CH.t('คั่นด้วยจุลภาค ,', 'comma-separated'))
+          +   '</div>'
+          +   '<div class="form-grid-2">'
+          +     field(CH.t('บริการ (ไทย)', 'Services (Thai)'),
+                  ta('f_servTh', c.services ? c.services.th.join('\n') : ''),
+                  CH.t('บรรทัดละ 1 รายการ', 'one per line'))
+          +     field(CH.t('บริการ (อังกฤษ)', 'Services (English)'),
+                  ta('f_servEn', c.services ? c.services.en.join('\n') : ''),
+                  CH.t('บรรทัดละ 1 รายการ', 'one per line'))
+          +   '</div>'
+          + '</div>'
+
+          /* 5. เวลาทำการ */
+          + '<div class="form-section"><h4>🕒 ' + CH.t('เวลาทำการ', 'Opening hours') + '</h4>'
+          +   '<div class="hours-editor">' + hoursHtml + '</div>'
+          + '</div>'
+
+          /* 6. การแสดงผล + อันดับโฆษณา */
+          + '<div class="form-section"><h4>⚙️ ' + CH.t('การแสดงผล & อันดับโฆษณา', 'Display & ad ranking') + '</h4>'
+          +   '<div style="display:flex;gap:22px;flex-wrap:wrap;margin-bottom:14px">'
+          +     '<label class="hr-chk"><input type="checkbox" id="f_verified"' + (c.verified ? ' checked' : '')
+          +       '><span>' + CH.t('คลินิกยืนยันตัวตนแล้ว', 'Verified clinic') + '</span></label>'
+          +     '<label class="hr-chk"><input type="checkbox" id="f_promoted"' + (c.promoted ? ' checked' : '')
+          +       '><span>' + CH.t('คลินิกแนะนำ (โปรโมท)', 'Featured (promoted)') + '</span></label>'
+          +   '</div>'
+          +   '<div class="form-grid-3">'
+          +     field(CH.t('อันดับโฆษณาในหมวดหมู่', 'Ad rank in category'),
+                  inp('f_adRank', c.adRank == null ? '' : c.adRank, 'number'),
+                  CH.t('1 = บนสุด · เว้นว่าง = ไม่ใช่โฆษณา', '1 = top · blank = not an ad'))
+          +     field(CH.t('คะแนนเริ่มต้น', 'Base rating'),
+                  inp('f_rating', c.rating == null ? '5.0' : c.rating, 'number'), '0–5')
+          +     field(CH.t('จำนวนรีวิว (ตั้งต้น)', 'Review count (base)'),
+                  inp('f_reviews', c.reviews == null ? '0' : c.reviews, 'number'))
+          +   '</div>'
+          +   '<p class="muted" style="font-size:12.5px;margin-top:4px">'
+          +     CH.t('คลินิกที่มีอันดับโฆษณาจะถูกจัดให้อยู่อันดับต้นของหมวดหมู่ในหน้าค้นหา',
+                  'Clinics with an ad rank are placed at the top of their category in search.') + '</p>'
+          + '</div>'
+
+          /* 7. SEO */
+          + '<div class="form-section"><h4>🔍 ' + CH.t('SEO — การค้นหาบน Google', 'SEO — Google Search') + '</h4>'
+          +   '<div class="form-grid-2" style="align-items:start">'
+          +     '<div>'
+          +       field(CH.t('คีย์เวิร์ดหลัก (Focus keyword)', 'Focus keyword'),
+                    inp('seo_focus', seo.focusKeyword || ''))
+          +       field(CH.t('คีย์เวิร์ดที่เกี่ยวข้อง', 'Related keywords'),
+                    inp('seo_keywords', (seo.keywords || []).join(', ')), CH.t('คั่นด้วย ,', 'comma-separated'))
+          +       '<div class="field">'
+          +         '<div class="seo-field-head"><label style="margin:0">'
+          +           CH.t('ชื่อเรื่อง (SEO Title)', 'SEO Title') + '</label>'
+          +           '<span class="seo-counter" id="seoTitleCount">0/60</span></div>'
+          +         inp('seo_title', seo.title || '')
+          +         '<div class="seo-meter" id="seoTitleMeter"><span></span></div>'
+          +         '<div class="seo-check" id="seoTitleChk"></div>'
+          +       '</div>'
+          +       '<div class="field">'
+          +         '<div class="seo-field-head"><label style="margin:0">'
+          +           CH.t('คำอธิบาย (Meta description)', 'Meta description') + '</label>'
+          +           '<span class="seo-counter" id="seoDescCount">0/155</span></div>'
+          +         ta('seo_desc', seo.description || '')
+          +         '<div class="seo-meter" id="seoDescMeter"><span></span></div>'
+          +         '<div class="seo-check" id="seoDescChk"></div>'
+          +       '</div>'
+          +       field(CH.t('แท็กค้นหา', 'Search tags'),
+                    inp('seo_tags', (seo.tags || []).join(', ')), CH.t('คั่นด้วย ,', 'comma-separated'))
+          +     '</div>'
+          +     '<div>'
+          +       '<div class="gpreview">'
+          +         '<div class="gp-label">' + CH.t('ตัวอย่างการแสดงผลบน Google', 'Google search preview') + '</div>'
+          +         '<div class="gp-bar"><span></span></div>'
+          +         '<div class="gp-card">'
+          +           '<div class="gp-url"><span class="gp-host">https://www.clinichatyai.com</span> › '
+          +             '<span id="gpUrl">clinic-detail</span></div>'
+          +           '<div class="gp-title" id="gpTitle"></div>'
+          +           '<div class="gp-desc" id="gpDesc"></div>'
+          +         '</div>'
+          +       '</div>'
+          +     '</div>'
+          +   '</div>'
+          + '</div>'
+
+          + '<div class="save-bar">'
+          +   '<button class="btn btn-primary btn-lg grow" id="edSave">💾 '
+          +     CH.t('บันทึกคลินิก', 'Save clinic') + '</button>'
+          +   (isNew ? '' : '<a class="btn btn-outline btn-lg" href="clinic-detail.html?id=' + c.id
+              + '" target="_blank" rel="noopener">' + CH.t('ดู Landing Page', 'View landing page') + '</a>')
+          +   '<button class="btn btn-outline btn-lg" id="edCancel">'
+          +     CH.t('ยกเลิก', 'Cancel') + '</button>'
+          + '</div>';
+
+        document.getElementById('clinicListView').classList.add('hidden');
+        document.getElementById('clinicEditView').classList.remove('hidden');
+        bindEditor();
+        try { window.scrollTo(0, 0); } catch (e) {}
+      }
+
+      function closeEditor() {
+        document.getElementById('clinicEditView').classList.add('hidden');
+        document.getElementById('clinicEditView').innerHTML = '';
+        document.getElementById('clinicListView').classList.remove('hidden');
+      }
+
+      function refreshPreview() {
+        var pv = document.getElementById('imgPreview');
+        if (!pv) return;
+        if (editorImage) {
+          pv.style.backgroundImage = 'url(' + editorImage + ')';
+          pv.innerHTML = '';
+        } else {
+          pv.style.backgroundImage = 'none';
+          var ct = CH.categoryById(document.getElementById('f_cat').value);
+          pv.innerHTML = '<div><div class="ip-emoji">' + (ct ? ct.emoji : '🏥') + '</div>'
+            + CH.t('ใช้พื้นหลังตามหมวดหมู่', 'Category background') + '</div>';
+        }
+      }
+
+      function resizeImage(file, cb) {
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          var img = new Image();
+          img.onload = function () {
+            try {
+              var max = 900, w = img.width, h = img.height;
+              if (w > max) { h = Math.round(h * max / w); w = max; }
+              var cv = document.createElement('canvas');
+              cv.width = w; cv.height = h;
+              cv.getContext('2d').drawImage(img, 0, 0, w, h);
+              cb(cv.toDataURL('image/jpeg', 0.82));
+            } catch (e) { cb(ev.target.result); }
+          };
+          img.onerror = function () { cb(ev.target.result); };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      /* ---------- แผง SEO แบบสด ---------- */
+      function seoBind() {
+        var ti = document.getElementById('seo_title');
+        var de = document.getElementById('seo_desc');
+        var fk = document.getElementById('seo_focus');
+        var nm = document.getElementById('f_nameTh');
+        var ab = document.getElementById('f_aboutTh');
+        function meter(metId, cntId, len, min, max) {
+          var met = document.getElementById(metId);
+          var cnt = document.getElementById(cntId);
+          met.querySelector('span').style.width = Math.min(100, Math.round(len / max * 100)) + '%';
+          var cls = (len >= min && len <= max) ? 'good' : (len > max ? 'over' : '');
+          met.className = 'seo-meter' + (cls ? ' ' + cls : '');
+          cnt.className = 'seo-counter' + (cls ? ' ' + cls : '');
+          cnt.textContent = len + '/' + max;
+        }
+        function chk(elId, fkv, text, label) {
+          var el = document.getElementById(elId);
+          if (!fkv) {
+            el.className = 'seo-check';
+            el.style.color = 'var(--muted)';
+            el.textContent = '• ' + CH.t('กำหนดคีย์เวิร์ดหลักเพื่อตรวจ SEO', 'Set a focus keyword to check SEO');
+            return;
+          }
+          el.style.color = '';
+          if (text.toLowerCase().indexOf(fkv) !== -1) {
+            el.className = 'seo-check ok';
+            el.textContent = '✓ ' + label + ' ' + CH.t('รองรับคีย์เวิร์ดหลัก สำหรับทำ SEO', 'contains the focus keyword');
+          } else {
+            el.className = 'seo-check warn';
+            el.textContent = '⚠ ' + label + ' ' + CH.t('ยังไม่มีคีย์เวิร์ดหลัก', 'is missing the focus keyword');
+          }
+        }
+        function upd() {
+          var fkv = fk.value.trim().toLowerCase();
+          var tv = ti.value, dv = de.value;
+          meter('seoTitleMeter', 'seoTitleCount', tv.length, 40, 60);
+          meter('seoDescMeter', 'seoDescCount', dv.length, 90, 155);
+          chk('seoTitleChk', fkv, tv, CH.t('ชื่อเรื่อง', 'Title'));
+          chk('seoDescChk', fkv, dv, CH.t('คำอธิบาย', 'Description'));
+          document.getElementById('gpTitle').textContent =
+            tv || ((nm.value.trim() || CH.t('ชื่อคลินิก', 'Clinic name')) + ' — ClinicHatyai');
+          document.getElementById('gpDesc').textContent =
+            dv || (ab.value.trim().slice(0, 155))
+            || CH.t('คำอธิบายคลินิกจะแสดงตรงนี้บนผลการค้นหา Google',
+                    'The clinic description will appear here in Google results');
+          document.getElementById('gpUrl').textContent = 'clinic-detail.html?id=' + editorId;
+        }
+        ti.addEventListener('input', upd);
+        de.addEventListener('input', upd);
+        fk.addEventListener('input', upd);
+        nm.addEventListener('input', upd);
+        ab.addEventListener('input', upd);
+        upd();
+      }
+
+      function bindEditor() {
+        refreshPreview();
+        document.getElementById('edBack').addEventListener('click', backToList);
+        document.getElementById('edCancel').addEventListener('click', backToList);
+        document.getElementById('f_cat').addEventListener('change', refreshPreview);
+        for (var i = 0; i < 7; i++) {
+          (function (n) {
+            document.getElementById('f_h' + n + '_on').addEventListener('change', function (e) {
+              document.getElementById('hrow' + n).classList.toggle('is-closed', !e.target.checked);
+            });
+          })(i);
+        }
+        document.getElementById('f_image').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          resizeImage(file, function (dataUrl) {
+            editorImage = dataUrl;
+            refreshPreview();
+            CH.toast(CH.t('อัปโหลดรูปแล้ว', 'Image uploaded'));
+          });
+        });
+        document.getElementById('imgClear').addEventListener('click', function () {
+          editorImage = '';
+          document.getElementById('f_image').value = '';
+          refreshPreview();
+        });
+
+        /* แกลเลอรีรูปเพิ่มเติม */
+        renderGalleryGrid();
+        var galleryInput = document.getElementById('f_gallery');
+        document.getElementById('galleryGrid').addEventListener('click', function (e) {
+          var addTile = e.target.closest('.gallery-tile.add');
+          var delBtn = e.target.closest('.gt-del');
+          if (addTile) { galleryInput.click(); }
+          else if (delBtn) {
+            var idx = parseInt(delBtn.getAttribute('data-i'), 10);
+            if (!isNaN(idx)) {
+              editorGallery.splice(idx, 1);
+              renderGalleryGrid();
+            }
+          }
+        });
+        galleryInput.addEventListener('change', function (e) {
+          var files = e.target.files ? Array.prototype.slice.call(e.target.files) : [];
+          if (!files.length) return;
+          var remaining = files.length;
+          files.forEach(function (file) {
+            resizeImage(file, function (dataUrl) {
+              editorGallery.push(dataUrl);
+              remaining--;
+              if (remaining === 0) {
+                renderGalleryGrid();
+                CH.toast(CH.t('เพิ่มรูป ' + files.length + ' รูปแล้ว',
+                              'Added ' + files.length + ' photo(s)'));
+              }
+            });
+          });
+          galleryInput.value = '';
+        });
+
+        document.getElementById('edSave').addEventListener('click', saveClinic);
+        seoBind();
+      }
+
+      function renderGalleryGrid() {
+        var grid = document.getElementById('galleryGrid');
+        if (!grid) return;
+        var tiles = editorGallery.map(function (img, i) {
+          return '<div class="gallery-tile" style="background-image:url(' + img + ')">'
+            + '<button type="button" class="gt-del" data-i="' + i + '" title="'
+            + CH.t('ลบรูป', 'Remove') + '">✕</button></div>';
+        }).join('');
+        tiles += '<div class="gallery-tile add">'
+          + '<div><div class="gt-plus">＋</div>'
+          + CH.t('เพิ่มรูป', 'Add photos') + '</div></div>';
+        grid.innerHTML = tiles;
+      }
+
+      function backToList() { closeEditor(); renderClinics(); }
+      function csv(v) { return v.split(',').map(function (s) { return s.trim(); }).filter(Boolean); }
+      function lines(v) { return v.split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
+
+      function saveClinic() {
+        var nameTh = val('f_nameTh');
+        if (!nameTh) {
+          CH.toast(CH.t('กรุณากรอกชื่อคลินิก', 'Please enter the clinic name'));
+          return;
+        }
+        var hours = [];
+        for (var i = 0; i < 7; i++) {
+          if (!document.getElementById('f_h' + i + '_on').checked) { hours.push(null); }
+          else {
+            hours.push([val('f_h' + i + '_open') || '09:00', val('f_h' + i + '_close') || '18:00']);
+          }
+        }
+        var clinic = {
+          id: editorId,
+          name: { th: nameTh, en: val('f_nameEn') || nameTh },
+          category: val('f_cat') || 'general',
+          area: val('f_area') || 'center',
+          price: parseInt(val('f_price'), 10) || 2,
+          rating: Math.max(0, Math.min(5, parseFloat(val('f_rating')) || 5)),
+          reviews: parseInt(val('f_reviews'), 10) || 0,
+          verified: document.getElementById('f_verified').checked,
+          promoted: document.getElementById('f_promoted').checked,
+          lat: parseFloat(val('f_lat')) || 7.0086,
+          lng: parseFloat(val('f_lng')) || 100.4747,
+          phone: val('f_phone') || '-',
+          line: val('f_line') || '-',
+          address: { th: val('f_addrTh') || '-', en: val('f_addrEn') || val('f_addrTh') || '-' },
+          hours: hours,
+          tags: { th: csv(val('f_tagsTh')), en: csv(val('f_tagsEn')) },
+          about: { th: val('f_aboutTh') || '-', en: val('f_aboutEn') || val('f_aboutTh') || '-' },
+          services: { th: lines(val('f_servTh')), en: lines(val('f_servEn')) },
+          reviewsList: editorReviews
+        };
+        if (editorImage) clinic.image = editorImage;
+        if (editorGallery.length) clinic.gallery = editorGallery.slice();
+        var ar = parseInt(val('f_adRank'), 10);
+        if (ar > 0) clinic.adRank = ar;
+        var seo = {
+          focusKeyword: val('seo_focus'),
+          title: val('seo_title'),
+          description: val('seo_desc'),
+          keywords: csv(val('seo_keywords')),
+          tags: csv(val('seo_tags'))
+        };
+        if (seo.focusKeyword || seo.title || seo.description || seo.keywords.length || seo.tags.length) {
+          clinic.seo = seo;
+        }
+        CH.clinics.save(clinic);
+        CH.toast(CH.t('บันทึกคลินิกเรียบร้อยแล้ว ✅', 'Clinic saved ✅'));
+        backToList();
+      }
+
+      /* ================= แท็บหมวดหมู่ & พื้นที่ ================= */
+      function buildSwatches() {
+        var box = document.getElementById('nc_swatches');
+        box.innerHTML = SWATCHES.map(function (col) {
+          return '<div class="swatch' + (col === newCatColor ? ' sel' : '')
+            + '" data-color="' + col + '" style="background:' + col + '"></div>';
+        }).join('');
+        box.querySelectorAll('.swatch').forEach(function (sw) {
+          sw.addEventListener('click', function () {
+            newCatColor = sw.getAttribute('data-color');
+            buildSwatches();
+          });
+        });
+      }
+
+      function renderTaxonomy() {
+        var L = CH.lang();
+        var catList = document.getElementById('catManageList');
+        catList.innerHTML = CH.data.CATEGORIES.map(function (c) {
+          var custom = CH.taxonomy.isCustomCategory(c.id);
+          var editing = editingTax && editingTax.kind === 'cat' && editingTax.id === c.id;
+          if (editing) {
+            return '<div class="tax-row editing">'
+              + '<div class="tax-ico" style="background:' + editingTax.color + '">'
+              +   (editingTax.emoji || '🏥') + '</div>'
+              + '<div class="tax-name">' + CH.esc(c[L]) + '</div>'
+              + '<span class="tax-count">' + CH.t('กำลังแก้ไข', 'editing') + '…</span>'
+              + '<div class="tax-edit-form">'
+              +   '<input class="input tef-emoji" id="et_emoji" maxlength="4" value="'
+              +     CH.esc(editingTax.emoji || '') + '">'
+              +   '<input class="input" id="et_th" value="' + CH.esc(c.th)
+              +     '" placeholder="' + CH.t('ชื่อไทย', 'TH') + '">'
+              +   '<input class="input" id="et_en" value="' + CH.esc(c.en)
+              +     '" placeholder="' + CH.t('ชื่ออังกฤษ', 'EN') + '">'
+              +   '<div class="swatch-row" id="et_swatches"></div>'
+              +   '<div class="tef-actions">'
+              +     '<button class="btn btn-primary btn-sm" data-savecat="' + c.id + '">'
+              +       CH.t('บันทึก', 'Save') + '</button>'
+              +     '<button class="btn btn-outline btn-sm" data-canceltax="1">'
+              +       CH.t('ยกเลิก', 'Cancel') + '</button>'
+              +   '</div>'
+              + '</div></div>';
+          }
+          return '<div class="tax-row">'
+            + '<div class="tax-ico" style="background:' + c.color + '">' + c.emoji + '</div>'
+            + '<div class="tax-name">' + CH.esc(c[L])
+            + (custom ? ' <small>· ' + CH.t('เพิ่มเอง', 'custom') + '</small>' : '') + '</div>'
+            + '<span class="tax-count">' + CH.catCount(c.id) + ' ' + CH.t('คลินิก', 'clinics') + '</span>'
+            + '<button class="btn btn-sm btn-outline" data-editcat="' + c.id
+            +   '" title="' + CH.t('แก้ไขไอคอน/ชื่อ', 'Edit icon / name') + '">✏️</button>'
+            + (custom ? '<button class="btn btn-sm btn-danger-soft" data-delcat="' + c.id + '">'
+                + CH.t('ลบ', 'Delete') + '</button>' : '') + '</div>';
+        }).join('');
+
+        var areaList = document.getElementById('areaManageList');
+        areaList.innerHTML = CH.data.AREAS.map(function (a) {
+          var custom = CH.taxonomy.isCustomArea(a.id);
+          var editing = editingTax && editingTax.kind === 'area' && editingTax.id === a.id;
+          if (editing) {
+            return '<div class="tax-row editing">'
+              + '<div class="tax-ico" style="background:var(--primary)">📍</div>'
+              + '<div class="tax-name">' + CH.esc(a[L]) + '</div>'
+              + '<span class="tax-count">' + CH.t('กำลังแก้ไข', 'editing') + '…</span>'
+              + '<div class="tax-edit-form" style="grid-template-columns:1fr 1fr">'
+              +   '<input class="input" id="et_th" value="' + CH.esc(a.th)
+              +     '" placeholder="' + CH.t('ชื่อไทย', 'TH') + '">'
+              +   '<input class="input" id="et_en" value="' + CH.esc(a.en)
+              +     '" placeholder="' + CH.t('ชื่ออังกฤษ', 'EN') + '">'
+              +   '<div class="tef-actions">'
+              +     '<button class="btn btn-primary btn-sm" data-savearea="' + a.id + '">'
+              +       CH.t('บันทึก', 'Save') + '</button>'
+              +     '<button class="btn btn-outline btn-sm" data-canceltax="1">'
+              +       CH.t('ยกเลิก', 'Cancel') + '</button>'
+              +   '</div>'
+              + '</div></div>';
+          }
+          return '<div class="tax-row">'
+            + '<div class="tax-ico" style="background:var(--primary)">📍</div>'
+            + '<div class="tax-name">' + CH.esc(a[L])
+            + (custom ? ' <small>· ' + CH.t('เพิ่มเอง', 'custom') + '</small>' : '') + '</div>'
+            + '<span class="tax-count">' + CH.areaCount(a.id) + ' ' + CH.t('คลินิก', 'clinics') + '</span>'
+            + '<button class="btn btn-sm btn-outline" data-editarea="' + a.id
+            +   '" title="' + CH.t('แก้ไขชื่อ', 'Edit name') + '">✏️</button>'
+            + (custom ? '<button class="btn btn-sm btn-danger-soft" data-delarea="' + a.id + '">'
+                + CH.t('ลบ', 'Delete') + '</button>' : '') + '</div>';
+        }).join('');
+
+        buildSwatches();
+        if (editingTax && editingTax.kind === 'cat') buildEditSwatches();
+      }
+
+      function buildEditSwatches() {
+        var box = document.getElementById('et_swatches');
+        if (!box || !editingTax) return;
+        box.innerHTML = SWATCHES.map(function (col) {
+          return '<div class="swatch' + (col === editingTax.color ? ' sel' : '')
+            + '" data-editcolor="' + col + '" style="background:' + col + '"></div>';
+        }).join('');
+      }
+
+      document.getElementById('addCatBtn').addEventListener('click', function () {
+        var th = val('nc_th');
+        if (!th) { CH.toast(CH.t('กรุณากรอกชื่อหมวดหมู่', 'Please enter a category name')); return; }
+        CH.taxonomy.addCategory({
+          id: CH.taxonomy.genId('cat'),
+          emoji: val('nc_emoji') || '🏥',
+          color: newCatColor,
+          th: th,
+          en: val('nc_en') || th
+        });
+        document.getElementById('nc_th').value = '';
+        document.getElementById('nc_en').value = '';
+        document.getElementById('nc_emoji').value = '';
+        CH.toast(CH.t('เพิ่มหมวดหมู่ใหม่แล้ว ✅', 'New category added ✅'));
+        renderTaxonomy();
+      });
+
+      document.getElementById('addAreaBtn').addEventListener('click', function () {
+        var th = val('na_th');
+        if (!th) { CH.toast(CH.t('กรุณากรอกชื่อพื้นที่', 'Please enter an area name')); return; }
+        CH.taxonomy.addArea({ id: CH.taxonomy.genId('area'), th: th, en: val('na_en') || th });
+        document.getElementById('na_th').value = '';
+        document.getElementById('na_en').value = '';
+        CH.toast(CH.t('เพิ่มพื้นที่ใหม่แล้ว ✅', 'New area added ✅'));
+        renderTaxonomy();
+      });
+
+      document.getElementById('tabTaxonomy').addEventListener('click', function (e) {
+        var ec = e.target.closest('[data-editcat]');
+        var ea = e.target.closest('[data-editarea]');
+        var sc = e.target.closest('[data-savecat]');
+        var sa = e.target.closest('[data-savearea]');
+        var cn = e.target.closest('[data-canceltax]');
+        var col = e.target.closest('[data-editcolor]');
+        var dc = e.target.closest('[data-delcat]');
+        var da = e.target.closest('[data-delarea]');
+        if (ec) {
+          var cc = CH.categoryById(ec.getAttribute('data-editcat'));
+          editingTax = { kind: 'cat', id: cc.id, color: cc.color, emoji: cc.emoji };
+          renderTaxonomy();
+        } else if (ea) {
+          editingTax = { kind: 'area', id: ea.getAttribute('data-editarea') };
+          renderTaxonomy();
+        } else if (col && editingTax) {
+          editingTax.color = col.getAttribute('data-editcolor');
+          var ico = document.querySelector('.tax-row.editing .tax-ico');
+          if (ico) ico.style.background = editingTax.color;
+          buildEditSwatches();
+        } else if (sc) {
+          editingTax.emoji = val('et_emoji') || editingTax.emoji;
+          CH.taxonomy.editCategory(sc.getAttribute('data-savecat'), {
+            emoji: editingTax.emoji, color: editingTax.color,
+            th: val('et_th'), en: val('et_en')
+          });
+          editingTax = null;
+          CH.toast(CH.t('บันทึกหมวดหมู่แล้ว', 'Category saved'));
+          renderTaxonomy();
+        } else if (sa) {
+          CH.taxonomy.editArea(sa.getAttribute('data-savearea'), {
+            th: val('et_th'), en: val('et_en')
+          });
+          editingTax = null;
+          CH.toast(CH.t('บันทึกพื้นที่แล้ว', 'Area saved'));
+          renderTaxonomy();
+        } else if (cn) {
+          editingTax = null;
+          renderTaxonomy();
+        } else if (dc) {
+          CH.taxonomy.removeCategory(dc.getAttribute('data-delcat'));
+          CH.toast(CH.t('ลบหมวดหมู่แล้ว', 'Category removed'));
+          renderTaxonomy();
+        } else if (da) {
+          CH.taxonomy.removeArea(da.getAttribute('data-delarea'));
+          CH.toast(CH.t('ลบพื้นที่แล้ว', 'Area removed'));
+          renderTaxonomy();
+        }
+      });
+
+      /* ================= แท็บจัดการรีวิว ================= */
+      function buildReviewClinicFilter() {
+        var sel = document.getElementById('admClinic');
+        var cur = sel.value;
+        sel.innerHTML = '<option value="">' + CH.t('ทุกคลินิก', 'All clinics') + '</option>'
+          + CH.data.CLINICS.slice().sort(function (a, b) {
+            return a.name[CH.lang()].localeCompare(b.name[CH.lang()], 'th');
+          }).map(function (c) {
+            return '<option value="' + c.id + '">' + CH.esc(c.name[CH.lang()]) + '</option>';
+          }).join('');
+        sel.value = cur;
+      }
+
+      function renderReviews() {
+        var L = CH.lang();
+        var all = CH.reviews.all();
+        var flaggedAll = all.filter(function (r) { return CH.reviews.flags(r).length > 0; });
+        var userAll = all.filter(function (r) { return r.source === 'user'; });
+        var clinicSet = {};
+        all.forEach(function (r) { clinicSet[r.clinicId] = 1; });
+        function stat(n, label, warn) {
+          return '<div class="admin-stat' + (warn ? ' warn' : '') + '"><div class="n">' + n
+            + '</div><div class="l">' + CH.esc(label) + '</div></div>';
+        }
+        document.getElementById('admStats').innerHTML =
+            stat(all.length, CH.t('รีวิวทั้งหมด', 'Total reviews'), false)
+          + stat(flaggedAll.length, CH.t('รีวิวน่าสงสัย', 'Flagged reviews'), true)
+          + stat(userAll.length, CH.t('ส่งโดยผู้ใช้', 'User-submitted'), false)
+          + stat(Object.keys(clinicSet).length, CH.t('คลินิกที่มีรีวิว', 'Clinics with reviews'), false);
+
+        var q = val('admSearch').toLowerCase();
+        var clinicId = document.getElementById('admClinic').value;
+        var onlyFlagged = document.getElementById('admFlagged').checked;
+        var sort = document.getElementById('admSort').value;
+
+        var rows = all.filter(function (r) {
+          if (clinicId && r.clinicId !== clinicId) return false;
+          if (onlyFlagged && CH.reviews.flags(r).length === 0) return false;
+          if (q) {
+            var clinic = CH.clinicById(r.clinicId) || { name: { th: '', en: '' } };
+            var hay = ((r.th || '') + ' ' + (r.en || '') + ' ' + r.name + ' ' + r.email + ' '
+              + clinic.name.th + ' ' + clinic.name.en).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+        rows.sort(function (a, b) {
+          if (sort === 'old') return (a.date || '').localeCompare(b.date || '');
+          if (sort === 'low') return a.rating - b.rating;
+          if (sort === 'flagged') return CH.reviews.flags(b).length - CH.reviews.flags(a).length
+            || (b.date || '').localeCompare(a.date || '');
+          return (b.date || '').localeCompare(a.date || '');
+        });
+
+        var list = document.getElementById('admList');
+        if (!rows.length) {
+          list.innerHTML = '<div class="empty-state"><div class="em">✅</div><h3>'
+            + CH.t('ไม่มีรีวิวที่ตรงกับเงื่อนไข', 'No reviews match your filters') + '</h3></div>';
+          return;
+        }
+        list.innerHTML = rows.map(function (r) {
+          var clinic = CH.clinicById(r.clinicId) || { name: { th: '?', en: '?' }, category: 'general', id: '' };
+          var cat = CH.categoryById(clinic.category);
+          var flags = CH.reviews.flags(r);
+          var flagHtml = flags.length
+            ? flags.map(function (f) { return '<span class="flag">⚠ ' + CH.esc(f[L]) + '</span>'; }).join('')
+            : '<span class="flag ok">✓ ' + CH.t('ผ่านการตรวจอัตโนมัติ', 'Passed auto-check') + '</span>';
+          var srcTag = r.source === 'user'
+            ? '<span class="badge badge-verified" style="font-size:11px">'
+              + CH.t('ผู้ใช้ล็อกอิน', 'Logged-in user') + '</span>'
+            : '<span class="badge" style="font-size:11px;background:var(--bg);color:var(--muted)">'
+              + CH.t('ข้อมูลตัวอย่าง', 'Sample data') + '</span>';
+          return '<div class="review-row' + (flags.length ? ' flagged' : '') + '">'
+            + '<div class="rr-main">'
+            +   '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">'
+            +     '<a class="rr-clinic" href="clinic-detail.html?id=' + clinic.id + '">'
+            +       cat.emoji + ' ' + CH.esc(clinic.name[L]) + '</a>' + srcTag + '</div>'
+            +   '<div class="rr-meta">' + CH.starsHtml(r.rating) + ' &nbsp;<b style="color:var(--ink)">'
+            +     CH.esc(r.name) + '</b> · ' + CH.esc(r.email) + ' · ' + CH.esc(r.date || '-') + '</div>'
+            +   '<div class="rr-text">“' + CH.esc(r[L] || r.th || r.en) + '”</div>'
+            +   '<div class="flag-list">' + flagHtml + '</div>'
+            + '</div>'
+            + '<div class="rr-actions" data-row="' + r.id + '">'
+            +   '<button class="btn btn-danger-soft btn-sm" data-del="' + r.id + '">🗑 '
+            +     CH.t('ลบรีวิว', 'Delete') + '</button>'
+            + '</div></div>';
+        }).join('');
+      }
+
+      document.getElementById('admList').addEventListener('click', function (e) {
+        var del = e.target.closest('[data-del]');
+        var yes = e.target.closest('[data-delyes]');
+        var no = e.target.closest('[data-delno]');
+        if (del) {
+          var box = del.closest('.rr-actions');
+          box.innerHTML = '<div style="font-size:12.5px;color:var(--accent-dark);font-weight:600;text-align:right">'
+            + CH.t('ยืนยันลบรีวิวนี้?', 'Delete this review?') + '</div>'
+            + '<div style="display:flex;gap:6px">'
+            + '<button class="btn btn-danger btn-sm" data-delyes="' + del.getAttribute('data-del') + '">'
+            +   CH.t('ลบ', 'Delete') + '</button>'
+            + '<button class="btn btn-outline btn-sm" data-delno="1">'
+            +   CH.t('ยกเลิก', 'Cancel') + '</button></div>';
+        } else if (yes) {
+          CH.reviews.remove(yes.getAttribute('data-delyes'));
+          CH.toast(CH.t('ลบรีวิวเรียบร้อยแล้ว', 'Review deleted'));
+          renderReviews();
+        } else if (no) {
+          renderReviews();
+        }
+      });
+      ['admSearch', 'admClinic', 'admSort', 'admFlagged'].forEach(function (idd) {
+        var el = document.getElementById(idd);
+        el.addEventListener(idd === 'admSearch' ? 'input' : 'change', renderReviews);
+      });
+
+      /* ================= แท็บโฆษณาหน้าแรก ================= */
+      function clinicOpts(selected) {
+        return CH.data.CLINICS.map(function (c) {
+          return '<option value="' + c.id + '"' + (c.id === selected ? ' selected' : '') + '>'
+            + CH.esc(c.name[CH.lang()]) + '</option>';
+        }).join('');
+      }
+
+      function renderAdStats() {
+        var all = CH.ads.all();
+        var active = CH.ads.active().length;
+        function card(n, l, warn) {
+          return '<div class="admin-stat' + (warn ? ' warn' : '') + '"><div class="n">' + n
+            + '</div><div class="l">' + CH.esc(l) + '</div></div>';
+        }
+        document.getElementById('adStats').innerHTML =
+            card(all.length, CH.t('โฆษณาทั้งหมด', 'Total ads'), false)
+          + card(active, CH.t('โฆษณาเปิดใช้งาน', 'Active ads'), false)
+          + card(all.length - active, CH.t('ปิดใช้งานอยู่', 'Inactive'), true)
+          + card(CH.t('1200×500', '1200×500'), CH.t('ขนาดที่แนะนำ (px)', 'Recommended size'), false);
+      }
+
+      function renderAdsList() {
+        renderAdStats();
+        var L = CH.lang();
+        var box = document.getElementById('adsManageList');
+        var list = CH.ads.all();
+        if (!list.length) {
+          box.innerHTML = '<div class="empty-state"><div class="em">📢</div><h3>'
+            + CH.t('ยังไม่มีโฆษณา', 'No ads yet') + '</h3>'
+            + '<p>' + CH.t('คลิก "เพิ่มโฆษณาใหม่" เพื่อสร้างแบนเนอร์โฆษณาแรกของคุณ',
+                'Click "Add new ad" to create your first banner.') + '</p></div>';
+          return;
+        }
+        box.innerHTML = list.map(function (a) {
+          var thumb = a.image ? 'background-image:url(' + a.image + ')' : '';
+          var status = a.active === false
+            ? '<span class="tag-soft" style="background:var(--bg);color:var(--muted)">'
+              + CH.t('ปิดอยู่', 'Inactive') + '</span>'
+            : '<span class="tag-soft" style="background:#e7f9ee;color:#1f9d57">'
+              + CH.t('เปิดใช้งาน', 'Active') + '</span>';
+          return '<div class="ad-row">'
+            + '<div class="ar-thumb" style="' + thumb + '"></div>'
+            + '<div class="ar-main">'
+            +   '<div class="ar-title">' + CH.esc(a.title || '-') + ' ' + status + '</div>'
+            +   (a.subtitle ? '<div class="ar-sub">' + CH.esc(a.subtitle) + '</div>' : '')
+            +   '<a class="ar-link" href="' + (a.link || '#') + '" target="_blank" rel="noopener">'
+            +     CH.esc(a.link || CH.t('(ไม่มีลิงก์)', '(no link)')) + '</a>'
+            + '</div>'
+            + '<div class="ar-actions">'
+            +   '<label class="switch" title="' + CH.t('เปิด/ปิด', 'Toggle active') + '">'
+            +     '<input type="checkbox" data-adtoggle="' + a.id + '"'
+            +       (a.active === false ? '' : ' checked') + '><span class="slider"></span></label>'
+            +   '<button class="btn btn-sm btn-outline" data-adedit="' + a.id + '">'
+            +     CH.t('แก้ไข', 'Edit') + '</button>'
+            +   '<button class="btn btn-sm btn-danger-soft" data-addel="' + a.id + '">'
+            +     CH.t('ลบ', 'Delete') + '</button>'
+            + '</div></div>';
+        }).join('');
+      }
+
+      function refreshAdPreview() {
+        var pv = document.getElementById('adImgPreview');
+        if (!pv) return;
+        if (adEditorImage) {
+          pv.style.backgroundImage = 'url(' + adEditorImage + ')';
+          pv.innerHTML = '';
+        } else {
+          pv.style.backgroundImage = 'none';
+          pv.innerHTML = '<div><div class="ip-emoji">📢</div>'
+            + CH.t('ใส่รูปแบนเนอร์โฆษณา', 'Upload banner image') + '</div>';
+        }
+      }
+
+      function openAdEditor(ad) {
+        var isNew = !ad;
+        var a = ad || {};
+        adEditorId = isNew ? CH.ads.genId() : a.id;
+        adEditorImage = a.image || '';
+        document.getElementById('adsEditView').innerHTML = ''
+          + '<div class="editor-head">'
+          +   '<h2>' + (isNew ? CH.t('เพิ่มโฆษณาใหม่', 'Add new ad')
+                : CH.t('แก้ไขโฆษณา', 'Edit ad')) + '</h2>'
+          +   '<button class="btn btn-outline btn-sm" id="adBack">← '
+          +     CH.t('กลับไปรายการ', 'Back to list') + '</button>'
+          + '</div>'
+          + '<div class="form-section"><h4>📢 ' + CH.t('ข้อมูลโฆษณา', 'Ad content') + '</h4>'
+          +   field(CH.t('หัวข้อโฆษณา', 'Ad title') + ' <span class="req">*</span>',
+                inp('a_title', a.title || ''))
+          +   field(CH.t('คำบรรยายสั้น', 'Subtitle'), inp('a_subtitle', a.subtitle || ''))
+          +   '<div class="form-grid-2">'
+          +     field(CH.t('แท็กป้าย', 'Tag label'), inp('a_tag', a.tag || ''),
+                CH.t('เช่น โปรเดือนนี้, ยอดนิยม', 'e.g. This month, Popular'))
+          +     field(CH.t('ข้อความปุ่ม CTA', 'CTA text'), inp('a_cta', a.cta || ''),
+                CH.t('เช่น จองเลย, ดูเพิ่มเติม', 'e.g. Book now, Learn more'))
+          +   '</div>'
+          +   '<div class="form-grid-2">'
+          +     field(CH.t('คลินิกที่เกี่ยวข้อง (ทางเลือก)', 'Linked clinic (optional)'),
+                '<select class="select" id="a_clinic"><option value="">— '
+                + CH.t('ไม่ระบุ', 'none') + ' —</option>' + clinicOpts(a.clinicId) + '</select>')
+          +     field(CH.t('ลิงก์เมื่อคลิก', 'Link URL'), inp('a_link', a.link || ''),
+                CH.t('ใส่เอง หรือเลือกคลินิก ระบบจะเติมให้',
+                     'Enter manually, or selecting a clinic auto-fills the URL'))
+          +   '</div>'
+          +   '<label class="hr-chk"><input type="checkbox" id="a_active"'
+          +     (a.active === false ? '' : ' checked') + '><span>'
+          +     CH.t('เปิดใช้งานโฆษณา (แสดงบนหน้าแรก)', 'Active (show on homepage)') + '</span></label>'
+          + '</div>'
+          + '<div class="form-section"><h4>🖼️ ' + CH.t('รูปภาพแบนเนอร์', 'Banner image') + '</h4>'
+          +   '<span class="size-hint">📐 ' + CH.t('แนะนำขนาด 1200 × 500 px · แนวนอน · JPG/PNG · ไม่เกิน 5 MB',
+                  'Recommended 1200 × 500 px · landscape · JPG/PNG · max 5 MB') + '</span>'
+          +   '<div class="img-upload" style="margin-top:6px">'
+          +     '<div class="img-preview" id="adImgPreview" style="width:260px;height:108px"></div>'
+          +     '<div class="iu-side">'
+          +       '<p>' + CH.t('อัปโหลดรูปแบนเนอร์ จะปรากฏบนหน้าแรกของเว็บไซต์',
+                    'Upload a banner. It will appear on the homepage.') + '</p>'
+          +       '<input type="file" id="a_image" accept="image/*" class="input" style="padding:8px">'
+          +       '<button type="button" class="btn btn-outline btn-sm mt-8" id="adImgClear">'
+          +         CH.t('ลบรูป', 'Remove image') + '</button>'
+          +     '</div>'
+          +   '</div>'
+          + '</div>'
+          + '<div class="save-bar">'
+          +   '<button class="btn btn-primary btn-lg grow" id="adSave">💾 '
+          +     CH.t('บันทึกโฆษณา', 'Save ad') + '</button>'
+          +   '<button class="btn btn-outline btn-lg" id="adCancel">'
+          +     CH.t('ยกเลิก', 'Cancel') + '</button>'
+          + '</div>';
+        document.getElementById('adsListView').classList.add('hidden');
+        document.getElementById('adsEditView').classList.remove('hidden');
+        bindAdEditor();
+        try { window.scrollTo(0, 0); } catch (e) {}
+      }
+
+      function closeAdEditor() {
+        var ev = document.getElementById('adsEditView');
+        if (ev) { ev.classList.add('hidden'); ev.innerHTML = ''; }
+        var lv = document.getElementById('adsListView');
+        if (lv) lv.classList.remove('hidden');
+      }
+
+      function bindAdEditor() {
+        refreshAdPreview();
+        document.getElementById('adBack').addEventListener('click', function () {
+          closeAdEditor(); renderAdsList();
+        });
+        document.getElementById('adCancel').addEventListener('click', function () {
+          closeAdEditor(); renderAdsList();
+        });
+        document.getElementById('a_clinic').addEventListener('change', function (e) {
+          if (e.target.value) {
+            document.getElementById('a_link').value = 'clinic-detail.html?id=' + e.target.value;
+          }
+        });
+        document.getElementById('a_image').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          resizeImage(file, function (dataUrl) {
+            adEditorImage = dataUrl;
+            refreshAdPreview();
+            CH.toast(CH.t('อัปโหลดแบนเนอร์แล้ว', 'Banner uploaded'));
+          });
+        });
+        document.getElementById('adImgClear').addEventListener('click', function () {
+          adEditorImage = '';
+          document.getElementById('a_image').value = '';
+          refreshAdPreview();
+        });
+        document.getElementById('adSave').addEventListener('click', saveAd);
+      }
+
+      function saveAd() {
+        var title = val('a_title');
+        if (!title) { CH.toast(CH.t('กรุณากรอกหัวข้อโฆษณา', 'Please enter an ad title')); return; }
+        var ad = {
+          id: adEditorId,
+          title: title,
+          subtitle: val('a_subtitle'),
+          tag: val('a_tag'),
+          cta: val('a_cta'),
+          clinicId: val('a_clinic') || undefined,
+          link: val('a_link'),
+          image: adEditorImage || '',
+          active: document.getElementById('a_active').checked,
+          createdAt: new Date().toISOString().slice(0, 10)
+        };
+        CH.ads.save(ad);
+        CH.toast(CH.t('บันทึกโฆษณาเรียบร้อย ✅', 'Ad saved ✅'));
+        closeAdEditor();
+        renderAdsList();
+      }
+
+      document.getElementById('addAdBtn').addEventListener('click', function () { openAdEditor(null); });
+      document.getElementById('adsManageList').addEventListener('click', function (e) {
+        var ed = e.target.closest('[data-adedit]');
+        var del = e.target.closest('[data-addel]');
+        var yes = e.target.closest('[data-adyes]');
+        var no = e.target.closest('[data-adno]');
+        if (ed) {
+          var a = CH.ads.all().filter(function (x) { return x.id === ed.getAttribute('data-adedit'); })[0];
+          openAdEditor(a);
+        } else if (del) {
+          var box = del.closest('.ar-actions');
+          box.innerHTML = '<button class="btn btn-sm btn-danger" data-adyes="' + del.getAttribute('data-addel')
+            + '">' + CH.t('ยืนยันลบ', 'Confirm') + '</button>'
+            + '<button class="btn btn-sm btn-outline" data-adno="1">' + CH.t('ยกเลิก', 'Cancel') + '</button>';
+        } else if (yes) {
+          CH.ads.remove(yes.getAttribute('data-adyes'));
+          CH.toast(CH.t('ลบโฆษณาแล้ว', 'Ad deleted'));
+          renderAdsList();
+        } else if (no) {
+          renderAdsList();
+        }
+      });
+      document.getElementById('adsManageList').addEventListener('change', function (e) {
+        var t = e.target.closest('[data-adtoggle]');
+        if (t) { CH.ads.toggle(t.getAttribute('data-adtoggle')); renderAdsList(); }
+      });
+
+      /* ================= แท็บบทความ ================= */
+      function buildArtCat() {
+        var sel = document.getElementById('artCat');
+        var cur = sel.value;
+        sel.innerHTML = '<option value="">' + CH.t('ทุกหมวด', 'All') + '</option>'
+          + CH.articles.cats().map(function (c) {
+            return '<option value="' + c.id + '">' + c.emoji + ' ' + CH.esc(c[CH.lang()]) + '</option>';
+          }).join('');
+        sel.value = cur;
+      }
+
+      function renderArtStats() {
+        var all = CH.articles.all();
+        var featured = all.filter(function (a) { return a.featured; }).length;
+        function card(n, label) {
+          return '<div class="admin-stat"><div class="n">' + n + '</div>'
+            + '<div class="l">' + CH.esc(label) + '</div></div>';
+        }
+        document.getElementById('artStats').innerHTML =
+            card(all.length, CH.t('บทความทั้งหมด', 'Total articles'))
+          + card(CH.articles.customCount(), CH.t('เพิ่มในแอดมิน', 'Added in admin'))
+          + card(featured, CH.t('บทความเด่น', 'Featured'))
+          + card(CH.articles.cats().length, CH.t('หมวดหมู่', 'Categories'));
+      }
+
+      function renderArtList() {
+        renderArtStats();
+        var L = CH.lang();
+        var q = val('artSearch').toLowerCase();
+        var cat = document.getElementById('artCat').value;
+        var rows = CH.articles.all().filter(function (a) {
+          if (cat && a.category !== cat) return false;
+          if (q && (a.title.th + ' ' + a.title.en).toLowerCase().indexOf(q) === -1) return false;
+          return true;
+        }).sort(function (a, b) {
+          return (b.publishedAt || '').localeCompare(a.publishedAt || '');
+        });
+        var box = document.getElementById('artList');
+        if (!rows.length) {
+          box.innerHTML = '<div class="empty-state"><div class="em">📭</div><h3>'
+            + CH.t('ไม่พบบทความ', 'No articles found') + '</h3></div>';
+          return;
+        }
+        box.innerHTML = rows.map(function (a) {
+          var c = CH.articles.catById(a.category);
+          var coverStyle = a.cover
+            ? 'background-image:url(' + a.cover + ')'
+            : CH.coverStyle(c.color);
+          var coverInner = a.cover ? '' : c.emoji;
+          var badges = '';
+          if (CH.articles.isCustom(a.id))
+            badges += '<span class="tag-soft added">' + CH.t('เพิ่มเอง', 'Added') + '</span>';
+          if (a.featured)
+            badges += '<span class="tag-soft ad">★ ' + CH.t('เด่น', 'Featured') + '</span>';
+          return '<div class="clinic-row">'
+            + '<div class="cr-cover" style="' + coverStyle + '">' + coverInner + '</div>'
+            + '<div class="cr-main">'
+            +   '<div class="cr-name">' + CH.esc(a.title[L]) + '</div>'
+            +   '<div class="cr-meta">' + c.emoji + ' ' + CH.esc(c[L])
+            +     ' · ' + CH.esc(a.author || 'ClinicHatyai')
+            +     ' · ' + CH.esc(a.publishedAt || '-')
+            +     ' · 👁 ' + (a.views || 0) + '</div>'
+            +   '<div class="cr-badges">' + badges + '</div>'
+            + '</div>'
+            + '<div class="cr-actions" data-row="' + a.id + '">'
+            +   '<button class="btn btn-sm btn-outline" data-artedit="' + a.id + '">'
+            +     CH.t('แก้ไข', 'Edit') + '</button>'
+            +   '<a class="btn btn-sm btn-outline" href="article.html?id=' + a.id
+            +     '" target="_blank" rel="noopener">' + CH.t('ดู', 'View') + '</a>'
+            +   '<button class="btn btn-sm btn-danger-soft" data-artdel="' + a.id + '">'
+            +     CH.t('ลบ', 'Delete') + '</button>'
+            + '</div></div>';
+        }).join('');
+      }
+
+      function refreshArtPreview() {
+        var pv = document.getElementById('artImgPreview');
+        if (!pv) return;
+        if (artEditorImage) {
+          pv.style.backgroundImage = 'url(' + artEditorImage + ')';
+          pv.innerHTML = '';
+        } else {
+          pv.style.backgroundImage = 'none';
+          var cat = CH.articles.catById(document.getElementById('art_cat').value);
+          pv.innerHTML = '<div><div class="ip-emoji">' + (cat ? cat.emoji : '📰') + '</div>'
+            + CH.t('ใช้พื้นหลังตามหมวดหมู่', 'Category background') + '</div>';
+        }
+      }
+
+      function openArtEditor(a) {
+        var isNew = !a;
+        var x = a || {};
+        artEditorId = isNew ? CH.articles.genId() : x.id;
+        artEditorImage = x.cover || '';
+        var L = CH.lang();
+        var catOpts = CH.articles.cats().map(function (c) {
+          return '<option value="' + c.id + '"' + (c.id === x.category ? ' selected' : '') + '>'
+            + c.emoji + ' ' + CH.esc(c[CH.lang()]) + '</option>';
+        }).join('');
+        var seo = x.seo || {};
+        document.getElementById('artEditView').innerHTML = ''
+          + '<div class="editor-head">'
+          +   '<h2>' + (isNew ? CH.t('เพิ่มบทความใหม่', 'Add new article')
+                  : CH.t('แก้ไขบทความ', 'Edit article') + ': ' + CH.esc(x.title[L])) + '</h2>'
+          +   '<button class="btn btn-outline btn-sm" id="artBack">← '
+          +     CH.t('กลับไปรายการ', 'Back to list') + '</button>'
+          + '</div>'
+          + '<div class="form-section"><h4>📝 ' + CH.t('ข้อมูลบทความ', 'Article info') + '</h4>'
+          +   '<div class="form-grid-2">'
+          +     field(CH.t('หัวข้อ (ไทย)', 'Title (Thai)') + ' <span class="req">*</span>',
+                  inp('art_titleTh', x.title ? x.title.th : ''))
+          +     field(CH.t('หัวข้อ (อังกฤษ)', 'Title (English)'),
+                  inp('art_titleEn', x.title ? x.title.en : ''))
+          +   '</div>'
+          +   '<div class="form-grid-3">'
+          +     field(CH.t('หมวดหมู่', 'Category'),
+                  '<select class="select" id="art_cat">' + catOpts + '</select>')
+          +     field(CH.t('ผู้เขียน', 'Author'),
+                  inp('art_author', x.author || 'ทีมงาน ClinicHatyai'))
+          +     field(CH.t('วันที่เผยแพร่', 'Published'),
+                  inp('art_date', x.publishedAt || new Date().toISOString().slice(0, 10), 'date'))
+          +   '</div>'
+          +   '<label class="hr-chk"><input type="checkbox" id="art_featured"'
+          +     (x.featured ? ' checked' : '') + '><span>'
+          +     CH.t('บทความเด่น (แสดงเด่นบนหน้ารวมบทความ)', 'Featured (highlight on blog page)') + '</span></label>'
+          + '</div>'
+          + '<div class="form-section"><h4>🖼️ ' + CH.t('รูปหน้าปก', 'Cover image') + '</h4>'
+          +   '<span class="size-hint">📐 ' + CH.t('แนะนำขนาด 1200 × 630 px · JPG/PNG',
+                  'Recommended 1200 × 630 px · JPG/PNG') + '</span>'
+          +   '<div class="img-upload" style="margin-top:6px">'
+          +     '<div class="img-preview" id="artImgPreview"></div>'
+          +     '<div class="iu-side">'
+          +       '<p>' + CH.t('อัปโหลดรูปหน้าปก หากไม่ใส่ ระบบจะใช้พื้นหลังไล่สีตามหมวดหมู่',
+                  'Upload a cover image. Without one, a category-colored background is used.') + '</p>'
+          +       '<input type="file" id="art_cover" accept="image/*" class="input" style="padding:8px">'
+          +       '<button type="button" class="btn btn-outline btn-sm mt-8" id="artImgClear">'
+          +         CH.t('ลบรูป', 'Remove image') + '</button>'
+          +     '</div>'
+          +   '</div>'
+          + '</div>'
+          + '<div class="form-section"><h4>✏️ ' + CH.t('เนื้อหา', 'Content') + '</h4>'
+          +   '<div class="form-grid-2">'
+          +     field(CH.t('คำโปรย (ไทย)', 'Excerpt (Thai)') + ' <span class="req">*</span>',
+                  ta('art_excerptTh', x.excerpt ? x.excerpt.th : ''))
+          +     field(CH.t('คำโปรย (อังกฤษ)', 'Excerpt (English)'),
+                  ta('art_excerptEn', x.excerpt ? x.excerpt.en : ''))
+          +   '</div>'
+          +   field(CH.t('เนื้อหา (ไทย) — รองรับ HTML', 'Body (Thai) — supports HTML'),
+                  '<textarea class="textarea" id="art_bodyTh" rows="14">'
+                  + CH.esc(x.body ? x.body.th : '<p></p>') + '</textarea>',
+                  CH.t('ใช้แท็ก h2, p, ul, li, a, img, blockquote ได้',
+                       'You can use HTML tags: h2, p, ul, li, a, img, blockquote'))
+          +   field(CH.t('เนื้อหา (อังกฤษ) — รองรับ HTML', 'Body (English) — supports HTML'),
+                  '<textarea class="textarea" id="art_bodyEn" rows="14">'
+                  + CH.esc(x.body ? x.body.en : '<p></p>') + '</textarea>')
+          + '</div>'
+          + '<div class="form-section"><h4>🔍 SEO</h4>'
+          +   field(CH.t('คีย์เวิร์ดหลัก', 'Focus keyword'),
+                  inp('art_seoFocus', seo.focusKeyword || ''))
+          +   field(CH.t('SEO Title (50-60 ตัวอักษร)', 'SEO Title'),
+                  inp('art_seoTitle', seo.title || ''))
+          +   field(CH.t('Meta Description (120-155 ตัวอักษร)', 'Meta Description'),
+                  ta('art_seoDesc', seo.description || ''))
+          +   field(CH.t('แท็ก (ไทย)', 'Tags (Thai)'),
+                  inp('art_tagsTh', (x.tags && x.tags.th) ? x.tags.th.join(', ') : ''),
+                  CH.t('คั่นด้วยจุลภาค ,', 'comma-separated'))
+          + '</div>'
+          + '<div class="save-bar">'
+          +   '<button class="btn btn-primary btn-lg grow" id="artSave">💾 '
+          +     CH.t('บันทึกบทความ', 'Save article') + '</button>'
+          +   (isNew ? '' : '<a class="btn btn-outline btn-lg" href="article.html?id=' + x.id
+              + '" target="_blank" rel="noopener">' + CH.t('ดูบทความ', 'View article') + '</a>')
+          +   '<button class="btn btn-outline btn-lg" id="artCancel">'
+          +     CH.t('ยกเลิก', 'Cancel') + '</button>'
+          + '</div>';
+        document.getElementById('artListView').classList.add('hidden');
+        document.getElementById('artEditView').classList.remove('hidden');
+        bindArtEditor();
+        try { window.scrollTo(0, 0); } catch (e) {}
+      }
+
+      function closeArtEditor() {
+        var ev = document.getElementById('artEditView');
+        if (ev) { ev.classList.add('hidden'); ev.innerHTML = ''; }
+        var lv = document.getElementById('artListView');
+        if (lv) lv.classList.remove('hidden');
+      }
+
+      function bindArtEditor() {
+        refreshArtPreview();
+        document.getElementById('artBack').addEventListener('click', backToArtList);
+        document.getElementById('artCancel').addEventListener('click', backToArtList);
+        document.getElementById('art_cat').addEventListener('change', refreshArtPreview);
+        document.getElementById('art_cover').addEventListener('change', function (e) {
+          var file = e.target.files && e.target.files[0];
+          if (!file) return;
+          resizeImage(file, function (d) {
+            artEditorImage = d;
+            refreshArtPreview();
+            CH.toast(CH.t('อัปโหลดรูปแล้ว', 'Image uploaded'));
+          });
+        });
+        document.getElementById('artImgClear').addEventListener('click', function () {
+          artEditorImage = '';
+          document.getElementById('art_cover').value = '';
+          refreshArtPreview();
+        });
+        document.getElementById('artSave').addEventListener('click', saveArticle);
+      }
+
+      function backToArtList() { closeArtEditor(); renderArtList(); }
+
+      function saveArticle() {
+        var titleTh = val('art_titleTh');
+        if (!titleTh) { CH.toast(CH.t('กรุณากรอกหัวข้อบทความ', 'Please enter the title')); return; }
+        var excerptTh = val('art_excerptTh');
+        if (!excerptTh) { CH.toast(CH.t('กรุณากรอกคำโปรย', 'Please enter the excerpt')); return; }
+        var article = {
+          id: artEditorId,
+          title: { th: titleTh, en: val('art_titleEn') || titleTh },
+          slug: titleTh.toLowerCase().replace(/\s+/g, '-').slice(0, 60),
+          excerpt: { th: excerptTh, en: val('art_excerptEn') || excerptTh },
+          body: {
+            th: document.getElementById('art_bodyTh').value || '<p></p>',
+            en: document.getElementById('art_bodyEn').value || '<p></p>'
+          },
+          category: val('art_cat') || 'news',
+          author: val('art_author') || 'ทีมงาน ClinicHatyai',
+          publishedAt: val('art_date') || new Date().toISOString().slice(0, 10),
+          featured: document.getElementById('art_featured').checked,
+          views: 0,
+          tags: { th: csv(val('art_tagsTh')), en: [] }
+        };
+        if (artEditorImage) article.cover = artEditorImage;
+        var seoFocus = val('art_seoFocus');
+        var seoTitle = val('art_seoTitle');
+        var seoDesc = val('art_seoDesc');
+        if (seoFocus || seoTitle || seoDesc) {
+          article.seo = {
+            focusKeyword: seoFocus, title: seoTitle, description: seoDesc,
+            keywords: seoFocus ? [seoFocus] : [], tags: []
+          };
+        }
+        CH.articles.save(article);
+        CH.toast(CH.t('บันทึกบทความเรียบร้อย ✅', 'Article saved ✅'));
+        backToArtList();
+      }
+
+      document.getElementById('addArticleBtn').addEventListener('click', function () { openArtEditor(null); });
+      document.getElementById('artSearch').addEventListener('input', renderArtList);
+      document.getElementById('artCat').addEventListener('change', renderArtList);
+      document.getElementById('artList').addEventListener('click', function (e) {
+        var ed = e.target.closest('[data-artedit]');
+        var del = e.target.closest('[data-artdel]');
+        var yes = e.target.closest('[data-artyes]');
+        var no = e.target.closest('[data-artno]');
+        if (ed) {
+          openArtEditor(CH.articles.byId(ed.getAttribute('data-artedit')));
+        } else if (del) {
+          var box = del.closest('.cr-actions');
+          box.innerHTML = '<span style="font-size:12.5px;color:var(--accent-dark);font-weight:600;align-self:center">'
+            + CH.t('ยืนยันลบ?', 'Delete?') + '</span>'
+            + '<button class="btn btn-sm btn-danger" data-artyes="' + del.getAttribute('data-artdel') + '">'
+            + CH.t('ลบ', 'Delete') + '</button>'
+            + '<button class="btn btn-sm btn-outline" data-artno="1">'
+            + CH.t('ยกเลิก', 'Cancel') + '</button>';
+        } else if (yes) {
+          CH.articles.remove(yes.getAttribute('data-artyes'));
+          CH.toast(CH.t('ลบบทความเรียบร้อย', 'Article deleted'));
+          renderArtList();
+        } else if (no) {
+          renderArtList();
+        }
+      });
+
+      /* ---------- ภาษา + เริ่มต้น ---------- */
+      document.addEventListener('langchange', function () {
+        if (!isAdmin()) return;
+        if (!document.getElementById('tabClinics').classList.contains('hidden')) {
+          buildClinicCat(); renderClinics();
+        } else if (!document.getElementById('tabTaxonomy').classList.contains('hidden')) {
+          renderTaxonomy();
+        } else if (!document.getElementById('tabAds').classList.contains('hidden')) {
+          renderAdsList();
+        } else if (!document.getElementById('tabArticles').classList.contains('hidden')) {
+          buildArtCat(); renderArtList();
+        } else {
+          buildReviewClinicFilter(); renderReviews();
+        }
+      });
+
+      if (isAdmin()) showDash(); else showLogin();
+    })();
+  </script>
+</body>
+</html>
